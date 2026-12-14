@@ -26,6 +26,8 @@ document.documentElement.classList.add("js");
 const hasGSAP = typeof window.gsap !== "undefined";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+// versão de celular: layout, barra de abas e carrosséis valem até 760px
+const mobileMQ = window.matchMedia("(max-width: 760px)");
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -97,6 +99,7 @@ const heroImg = $(".hero__img");
 const heroContent = $(".hero__content");
 function heroParallax(y) {
   if (reduceMotion) return;
+  if (mobileMQ.matches) { heroImg.style.translate = heroContent.style.translate = heroContent.style.opacity = ""; return; }
   const p = Math.min(Math.max(y / hero.offsetHeight, 0), 1);
   heroImg.style.translate = `0 ${p * 12}%`;
   heroContent.style.translate = `0 ${p * -18}%`;
@@ -258,10 +261,103 @@ $$(".acc").forEach((d) => {
   });
 });
 
+/* ---------- CELULAR: etapas da oficina como carrossel de fotos ---------- */
+(function mobileWorkshop() {
+  const ws = $("#ws");
+  const imgs = $$(".ws__img", ws);
+  const track = document.createElement("div");
+  track.className = "m-ws";
+  track.setAttribute("aria-label", "Como funciona a oficina, em 4 etapas");
+  $$(".ws__step", ws).forEach((step, k) => {
+    const card = document.createElement("article");
+    card.className = "m-ws__card";
+    const img = imgs[k];
+    card.innerHTML =
+      `<div class="m-ws__img"><img src="${img.getAttribute("src")}" alt="${img.alt}" loading="lazy" style="${img.getAttribute("style") || ""}" /><span class="mono">Etapa ${String(k + 1).padStart(2, "0")}</span></div>` +
+      `<div class="m-ws__body"><strong>${$("strong", step).textContent}</strong><p>${$(".ws__desc > span", step).textContent}</p></div>`;
+    track.appendChild(card);
+  });
+  ws.before(track);
+})();
+
+/* ---------- CELULAR: carrosséis com contador ---------- */
+(function mobileCarousels() {
+  const tracks = [".cutsheet", ".m-ws", ".rules__list", ".prod__line", ".install__opts", ".group__grid"];
+  tracks.forEach((sel) => {
+    const track = $(sel);
+    if (!track) return;
+    const items = [...track.children].filter((c) => !c.classList.contains("cutsheet__saw"));
+    const total = String(items.length).padStart(2, "0");
+    const pager = document.createElement("div");
+    pager.className = "m-pager";
+    pager.setAttribute("aria-hidden", "true");
+    pager.innerHTML = `<span class="m-pager__n">01</span><i><b></b></i><span>${total}</span>`;
+    track.after(pager);
+    const n = $(".m-pager__n", pager);
+    const bar = $("b", pager);
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const p = max > 0 ? track.scrollLeft / max : 0;
+      const cur = Math.round(p * (items.length - 1));
+      n.textContent = String(cur + 1).padStart(2, "0");
+      bar.style.width = `${((cur + 1) / items.length) * 100}%`;
+    };
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+})();
+
+/* ---------- CELULAR: barra de abas ---------- */
+(function tabbar() {
+  const tabs = $$("#tabbar [data-tab]");
+  const order = tabs.map((t) => $(`#${t.dataset.tab}`));
+  function spy() {
+    if (!mobileMQ.matches) return;
+    const mid = innerHeight * 0.4;
+    let cur = -1;
+    order.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) cur = i; });
+    // depois de passar da última seção marcada, a aba "Visite" continua ativa
+    tabs.forEach((t, i) => t.classList.toggle("is-active", i === cur));
+  }
+  addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+
+/* ---------- CELULAR: folha com os sites do grupo ---------- */
+(function groupSheet() {
+  const sheet = $("#msheet");
+  const btn = $("#mGroup");
+  function toggle(open) {
+    sheet.classList.toggle("is-open", open);
+    sheet.setAttribute("aria-hidden", !open);
+    btn.setAttribute("aria-expanded", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) $(".msheet__x", sheet).focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", () => toggle(true));
+  $$("[data-close]", sheet).forEach((el) => el.addEventListener("click", () => toggle(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("is-open")) toggle(false); });
+  // arrastar a folha para baixo fecha
+  const panel = $(".msheet__panel", sheet);
+  let y0 = null;
+  panel.addEventListener("touchstart", (e) => (y0 = e.touches[0].clientY), { passive: true });
+  panel.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    const dy = Math.max(0, e.touches[0].clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  panel.addEventListener("touchend", (e) => {
+    const dy = (e.changedTouches[0].clientY - (y0 ?? 0));
+    panel.style.transform = "";
+    y0 = null;
+    if (dy > 90) toggle(false);
+  });
+})();
+
 /* ---------- SERRAGEM NO HERO (canvas) ---------- */
 (function sawdust() {
   const canvas = $("#sawdust");
-  if (!canvas || reduceMotion) return;
+  if (!canvas || reduceMotion || mobileMQ.matches) return; // no celular a serragem fica de fora (bateria e fluidez)
   const ctx = canvas.getContext("2d");
   let w, h, dpr, parts = [], mouse = { x: -999, y: -999 };
   const colors = ["#D9822B", "#F0A24A", "#B98A5A", "#F4EBDA"];
@@ -384,6 +480,9 @@ function finishLoading() {
   })(start);
 })();
 
+// no celular os cards ficam dentro de carrosséis: entram só com opacidade, sem deslocar (senão o carrossel corta)
+const dy = (v) => (mobileMQ.matches ? 0 : v);
+
 if (hasGSAP) {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -439,7 +538,7 @@ if (hasGSAP) {
   // chapa: as peças entram juntas, a serra passa e o corte (kerf) se abre
   const cut = gsap.timeline({ scrollTrigger: { trigger: "#cutsheet", start: "top 78%" } });
   cut.set(".cutsheet", { "--kerf": "0px" })
-    .fromTo(".pc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", clearProps: "transform" })
+    .fromTo(".pc", { opacity: 0, y: dy(30) }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "power3.out", clearProps: "transform" })
     .fromTo(".cutsheet__saw", { left: "0%", opacity: 1 }, { left: "100%", duration: 0.9, ease: "power2.inOut" }, "-=.2")
     .to(".cutsheet__saw", { opacity: 0, duration: 0.2 })
     .fromTo(".cutsheet", { "--kerf": "0px" }, { "--kerf": "7px", duration: 0.6, ease: "back.out(2)" }, "-=.35")
@@ -447,12 +546,12 @@ if (hasGSAP) {
   // perfil, regras da oficina, linha de produção e sites do grupo
   gsap.from(".pf__tab", { x: -30, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".pf", start: "top 80%" } });
   gsap.from(".pf__stage", { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".pf", start: "top 80%" } });
-  gsap.from(".rule", { y: 40, opacity: 0, rotate: (i) => (i % 2 ? 1.5 : -1.5), duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".rules", start: "top 82%" } });
+  gsap.from(".rule", { y: dy(40), opacity: 0, rotate: (i) => (mobileMQ.matches ? 0 : i % 2 ? 1.5 : -1.5), duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".rules", start: "top 82%" } });
   const prod = gsap.timeline({ scrollTrigger: { trigger: "#prodLine", start: "top 80%" } });
   prod.fromTo("#prodLine", { "--line": "0%" }, { "--line": "100%", duration: 1.4, ease: "power2.inOut" })
-    .from(".prod__step", { y: 30, opacity: 0, duration: 0.7, stagger: 0.18, ease: "power3.out" }, 0.1);
-  gsap.from(".opt", { y: 50, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".install", start: "top 82%" } });
-  gsap.from(".gcard", { y: 70, opacity: 0, duration: 1, stagger: 0.14, ease: "power3.out", scrollTrigger: { trigger: ".group__grid", start: "top 82%" } });
+    .from(".prod__step", { y: dy(30), opacity: 0, duration: 0.7, stagger: 0.18, ease: "power3.out" }, 0.1);
+  gsap.from(".opt", { y: dy(50), opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".install", start: "top 82%" } });
+  gsap.from(".gcard", { y: dy(70), opacity: 0, duration: 1, stagger: 0.14, ease: "power3.out", scrollTrigger: { trigger: ".group__grid", start: "top 82%" } });
   gsap.from(".acc", { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".accordion", start: "top 82%" } });
   gsap.from(".info li", { y: 24, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".info", start: "top 85%" } });
   gsap.from(".visit__map", { clipPath: "inset(0 0 100% 0 round 18px)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: ".visit__map", start: "top 80%" } });

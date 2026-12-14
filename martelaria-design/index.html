@@ -96,7 +96,7 @@
         <div class="hero__copy">
           <p class="hero__tag">Marcenaria sob medida em Sorocaba</p>
           <h1 class="hero__title">Móveis sob medida, <em>do projeto à instalação.</em></h1>
-          <p class="hero__lead">Projetamos com você, produzimos na oficina da Martelaria e a nossa equipe instala.</p>
+          <p class="hero__lead"><span class="m-hide">Projetamos com você, produzimos na oficina da Martelaria e a nossa equipe instala.</span><span class="m-only">Projeto, produção própria e instalação.</span></p>
           <div class="hero__ctas">
             <a href="#simulador" class="btn btn--wood btn--lg">Simular orçamento prévio</a>
             <a href="#" class="btn btn--line btn--lg js-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -136,7 +136,7 @@
             <p class="kicker">Detalhes</p>
             <h2 class="title">O que faz um móvel <em>sob medida de verdade</em></h2>
           </div>
-          <p class="lead">Um dos nossos projetos, de perto. Clique nos pontos para aproximar cada detalhe.</p>
+          <p class="lead m-hide">Um dos nossos projetos, de perto. Clique nos pontos para aproximar cada detalhe.</p>
         </header>
 
         <div class="anat__grid">
@@ -207,7 +207,7 @@
             <p class="kicker">Como trabalhamos</p>
             <h2 class="title">Do primeiro traço <em>à instalação</em></h2>
           </div>
-          <p class="lead">Você fala com quem projeta e com quem produz. Veja o caminho de um projeto nosso, do traço ao ambiente pronto.</p>
+          <p class="lead m-hide">Você fala com quem projeta e com quem produz. Veja o caminho de um projeto nosso, do traço ao ambiente pronto.</p>
         </header>
 
         <div class="proc__right">
@@ -250,7 +250,7 @@
             <p class="kicker">Simulador</p>
             <h2 class="title">Simule seu <em>orçamento prévio</em></h2>
           </div>
-          <p class="lead">Leva uns 2 minutos. Quanto mais detalhes, mais certeira a primeira proposta. Tudo segue organizado para o nosso WhatsApp.</p>
+          <p class="lead m-hide">Leva uns 2 minutos. Quanto mais detalhes, mais certeira a primeira proposta. Tudo segue organizado para o nosso WhatsApp.</p>
         </header>
 
         <div class="sim__grid">
@@ -412,7 +412,7 @@
               <div class="sim__nav">
                 <button type="button" class="btn btn--line" id="simBack" hidden>← Voltar</button>
                 <button type="button" class="btn btn--dark" id="simNext">Continuar →</button>
-                <button type="submit" class="btn btn--wood" id="simSend" hidden>Enviar orçamento prévio pelo WhatsApp</button>
+                <button type="submit" class="btn btn--wood" id="simSend" hidden><span class="m-hide">Enviar orçamento prévio pelo WhatsApp</span><span class="m-only">Enviar pelo WhatsApp</span></button>
               </div>
             </form>
           </div>
@@ -451,7 +451,7 @@
             <p class="kicker">Grupo Martelaria</p>
             <h2 class="title">Prefere colocar <em>a mão na massa?</em></h2>
           </div>
-          <p class="lead">A Martelaria Design faz parte de um grupo com oficina, serviços e escola, em Sorocaba.</p>
+          <p class="lead m-hide">A Martelaria Design faz parte de um grupo com oficina, serviços e escola, em Sorocaba.</p>
         </header>
         <div class="group__grid">
           <a class="gpanel" data-site="principal" data-hash="#servicos" href="https://martelaria.com.br">
@@ -482,7 +482,7 @@
         <div class="faq__side">
           <p class="kicker">Dúvidas</p>
           <h2 class="title">Antes de <em>planejar</em></h2>
-          <p class="lead">Não achou a sua pergunta? Chame no WhatsApp.</p>
+          <p class="lead m-hide">Não achou a sua pergunta? Chame no WhatsApp.</p>
           <a href="#" class="btn btn--dark js-whatsapp" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
         </div>
         <div class="acc" id="acc">
@@ -537,6 +537,36 @@
   <a href="#" class="fab js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
   </a>
+
+  <!-- ===== CELULAR: barra de abas e folha "Mais" (só aparecem até 760px) ===== -->
+  <nav class="tabbar" id="tabbar" aria-label="Navegação do site">
+    <a href="#inicio" class="tab" data-tab="inicio"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z"/></svg><span>Início</span></a>
+    <a href="#detalhes" class="tab" data-tab="detalhes"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6"/></svg><span>Detalhes</span></a>
+    <a href="#simulador" class="tab tab--cta" data-tab="simulador"><i class="tab__fab"><svg viewBox="0 0 24 24"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg></i><span>Simular</span></a>
+    <a href="#projetos" class="tab" data-tab="projetos"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Projetos</span></a>
+    <button type="button" class="tab" data-tab="mais" id="tabMore" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Mais</span></button>
+  </nav>
+
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet__bg" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="Mais opções">
+      <button type="button" class="sheet__grip" data-close aria-label="Fechar"></button>
+      <nav class="sheet__nav">
+        <a href="#processo" data-tab="processo"><b>Como trabalhamos</b><span>Do traço à instalação</span></a>
+        <a href="#grupo" data-tab="grupo"><b>Grupo Martelaria</b><span>Oficina e escola</span></a>
+        <a href="#duvidas" data-tab="duvidas"><b>Dúvidas</b><span>Orçamento, instalação, prazos</span></a>
+      </nav>
+      <div class="sheet__ctas">
+        <a href="#" class="btn btn--wood js-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a href="tel:+551533423172" class="btn btn--line">Ligar</a>
+      </div>
+      <p class="sheet__k">Outros sites do grupo</p>
+      <div class="sheet__eco">
+        <a data-site="escola" href="https://escolademarcenaria.com.br"><b>Escola de Marcenaria</b><span>Cursos do básico ao avançado</span></a>
+        <a data-site="principal" href="https://martelaria.com.br"><b>Oficina &amp; Serviços</b><span>Oficina compartilhada, MDF e corte</span></a>
+      </div>
+    </div>
+  </div>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__x" id="lbClose" aria-label="Fechar">✕</button>

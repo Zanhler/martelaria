@@ -21,6 +21,9 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const html = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+// celular: versão própria (abas, carrosséis, sem efeitos de rolagem presa)
+const isMobile = matchMedia("(max-width: 760px)").matches;
+if (isMobile) html.classList.add("is-mobile");
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 if (reduced) html.classList.add("reduced");
 
@@ -47,7 +50,7 @@ if (!hasGsap) {
 
 /* ---------- Smooth scroll ---------- */
 let lenis = null;
-if (hasGsap && window.Lenis && !reduced) {
+if (hasGsap && window.Lenis && !reduced && !isMobile) {
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -139,7 +142,7 @@ $$("[data-fill]").forEach((b) => {
 (function sketch() {
   const cv = $("#sketch");
   const hero = $("#inicio");
-  if (!cv || reduced) return;
+  if (!cv || reduced || isMobile) return;
   const ctx = cv.getContext("2d");
   let w, h, dpr;
   const pts = [];
@@ -251,7 +254,7 @@ if (hasGsap) {
   const loaderTl = gsap.timeline();
   const counter = { v: 0 };
   loaderTl.to(counter, {
-    v: 100, duration: reduced ? 0.1 : 1.5, ease: "power2.inOut",
+    v: 100, duration: reduced ? 0.1 : isMobile ? 0.8 : 1.5, ease: "power2.inOut",
     onUpdate: () => {
       $("#loaderCount").textContent = Math.round(counter.v);
       $("#loaderFill").style.width = counter.v + "%";
@@ -292,7 +295,7 @@ if (hasGsap) {
       snaps.forEach((s) => { s.x(nx * s.d); s.y(ny * s.d); });
     });
   }
-  gsap.to(".hero__visual", {
+  if (!isMobile) gsap.to(".hero__visual", {
     yPercent: -12, ease: "none",
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
@@ -351,7 +354,7 @@ if (hasGsap) {
 
   /* ----- Cards empilhados: os de baixo afundam ----- */
   const cards = $$("#stack .card");
-  cards.forEach((card, i) => {
+  if (!isMobile) cards.forEach((card, i) => {
     if (i === cards.length - 1) return;
     gsap.fromTo(card, { scale: 1, filter: "brightness(1)" }, {
       scale: 0.9 + i * 0.015, filter: "brightness(.92)", ease: "none",
@@ -383,7 +386,7 @@ if (hasGsap) {
   const axis = $$(".bp-axis line");
   axis.forEach((l) => { const len = l.getTotalLength(); l.style.strokeDasharray = `${len}`; l.style.strokeDashoffset = len; });
 
-  if (reduced) {
+  if (reduced || isMobile) {
     steps.forEach((s) => s.classList.add("is-active"));
     gsap.set([...dimPaths, ...axis], { strokeDashoffset: 0 });
     gsap.set(".stamp", { opacity: 1 });
@@ -461,7 +464,7 @@ if (hasGsap) {
       y: 60, opacity: 0, duration: 1, ease: "expo.out",
       scrollTrigger: { trigger: ".next", start: "top 85%" },
     });
-    gsap.from(".next__img img", {
+    if (!isMobile) gsap.from(".next__img img", {
       scale: 1.2, yPercent: -8, ease: "none",
       scrollTrigger: { trigger: ".next", start: "top bottom", end: "bottom top", scrub: true },
     });
@@ -491,13 +494,13 @@ if (hasGsap) {
   });
 
   /* ----- CTA final e rodapé ----- */
-  gsap.to("#saw", { rotate: 360, ease: "none", scrollTrigger: { trigger: ".final", start: "top bottom", end: "bottom top", scrub: true } });
+  if (!isMobile) gsap.to("#saw", { rotate: 360, ease: "none", scrollTrigger: { trigger: ".final", start: "top bottom", end: "bottom top", scrub: true } });
   gsap.from(".final__title > span", {
     yPercent: 100, opacity: 0, stagger: 0.12, duration: 1.1, ease: "expo.out",
     scrollTrigger: { trigger: ".final", start: "top 70%" },
   });
   const fw = { v: 0 };
-  gsap.to(fw, {
+  if (!isMobile) gsap.to(fw, {
     v: 100, ease: "none",
     onUpdate: () => $(".footer__word").style.setProperty("--fw", fw.v + "%"),
     scrollTrigger: { trigger: ".footer__word", start: "top bottom", end: "bottom bottom", scrub: true },
@@ -601,7 +604,7 @@ if (hasGsap) {
    ========================================================= */
 (function board() {
   const board = $("#board");
-  if (!matchMedia("(min-width: 721px)").matches) return;
+  if (!matchMedia("(min-width: 761px)").matches) return;
   let z = 10;
   $$(".pol", board).forEach((p) => {
     let sx, sy, ox, oy, dragging = false;
@@ -719,4 +722,82 @@ $$("#acc details").forEach((d) => {
     ].filter(Boolean).join("\n");
     window.open(waLink(msg), "_blank", "noopener");
   });
+})();
+
+/* =========================================================
+   CELULAR: abas, gaveta do grupo e carrosséis
+   ========================================================= */
+(function mobileApp() {
+  if (!isMobile) return;
+
+  /* ----- Abas: marca a seção em que a pessoa está ----- */
+  const tabs = $$("#tabbar a");
+  const TAB_OF = { cursos: "cursos", profissionais: "cursos", teste: "teste", mural: "mural", duvidas: "duvidas", inscricao: "inscricao" };
+  const setTab = (id) => tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.tab === id));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) setTab(TAB_OF[en.target.id] || ""); });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  // seções sem aba (capa, método, CTA final, rodapé) apagam a marcação
+  $$("main > section, .footer").forEach((s) => spy.observe(s));
+
+  /* ----- Gaveta: Grupo Martelaria + contato ----- */
+  const sheet = $("#gsheet"), grpBtn = $("#grpBtn");
+  const openSheet = (open) => {
+    document.body.classList.toggle("sheet-open", open);
+    sheet.setAttribute("aria-hidden", String(!open));
+    grpBtn.setAttribute("aria-expanded", String(open));
+    if (open) panel.focus({ preventScroll: true });
+  };
+  grpBtn.addEventListener("click", () => openSheet(!document.body.classList.contains("sheet-open")));
+  $$("[data-close]", sheet).forEach((el) => el.addEventListener("click", () => openSheet(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") openSheet(false); });
+  // arrastar a gaveta pra baixo fecha
+  const panel = $(".gsheet__panel", sheet);
+  let y0 = null;
+  panel.addEventListener("touchstart", (e) => (y0 = e.touches[0].clientY), { passive: true });
+  panel.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    const dy = Math.max(0, e.touches[0].clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  panel.addEventListener("touchend", (e) => {
+    const dy = e.changedTouches[0].clientY - (y0 ?? 0);
+    panel.style.transform = "";
+    y0 = null;
+    if (dy > 70) openSheet(false);
+  });
+
+  /* ----- Carrosséis: contador + pontos sincronizados com o deslize ----- */
+  function carousel(scroller, items, label) {
+    if (!scroller || items.length < 2) return;
+    const bar = document.createElement("div");
+    bar.className = "m-dots";
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = `<span class="m-dots__n mono"><b>01</b> / ${String(items.length).padStart(2, "0")}</span>` +
+      `<span class="m-dots__d">${items.map(() => "<i></i>").join("")}</span>` +
+      (label ? `<span class="m-dots__l mono">${label}</span>` : "");
+    scroller.after(bar);
+    const n = $("b", bar), dots = $$("i", bar);
+    let cur = -1;
+    const update = () => {
+      const left = scroller.getBoundingClientRect().left;
+      let best = 0, bestD = Infinity;
+      items.forEach((it, k) => {
+        const d = Math.abs(it.getBoundingClientRect().left - left - 16);
+        if (d < bestD) { bestD = d; best = k; }
+      });
+      // chegou no fim do trilho: último item
+      if (scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4) best = items.length - 1;
+      if (best === cur) return;
+      cur = best;
+      n.textContent = String(best + 1).padStart(2, "0");
+      dots.forEach((d, k) => d.classList.toggle("is-on", k === best));
+    };
+    scroller.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  }
+  carousel($("#stack"), $$("#stack .card"), "deslize");
+  carousel($("#rail"), $$("#railTrack .sheet"), "deslize");
+  carousel($(".pros__grid"), $$(".pros__grid .pro"), "deslize");
+  carousel($("#board"), $$("#board .pol"), "deslize");
 })();

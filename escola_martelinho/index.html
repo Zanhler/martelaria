@@ -65,6 +65,10 @@
       <span class="pill"><i></i>Inscrições abertas</span>
       <a href="#inscricao" class="btn btn--red btn--sm">Garantir vaga</a>
       <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      <!-- só no celular: abre a gaveta com o Grupo Martelaria e contato -->
+      <button class="grp-btn" id="grpBtn" type="button" aria-label="Grupo Martelaria e contato" aria-expanded="false" aria-controls="gsheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="3.25"/></svg>
+      </button>
     </div>
   </header>
 
@@ -110,11 +114,11 @@
             </span>
           </h1>
 
-          <p class="hero__lead reveal">A escola da <strong>Martelaria</strong>. Aulas práticas numa oficina profissional, com quem vive de marcenaria. Você chega sem saber ligar uma serra e sai com a peça pronta, e com vontade de fazer a próxima.</p>
+          <p class="hero__lead reveal">A escola da <strong>Martelaria</strong>. <span class="m-hide">Aulas práticas numa oficina profissional, com quem vive de marcenaria. </span>Você chega sem saber ligar uma serra e sai com a peça pronta<span class="m-hide">, e com vontade de fazer a próxima</span>.</p>
 
           <div class="hero__ctas reveal">
             <a href="#teste" class="btn btn--ink btn--lg" data-fill>Descobrir meu curso <span class="arrow">↓</span></a>
-            <a href="#" class="btn btn--line btn--lg js-whatsapp" target="_blank" rel="noopener" data-fill>Falar no WhatsApp</a>
+            <a href="#" class="btn btn--line btn--lg js-whatsapp hero__wa" target="_blank" rel="noopener" data-fill><svg class="m-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg><span><span class="m-hide">Falar no </span>WhatsApp</span></a>
           </div>
 
           <ul class="proof reveal">
@@ -172,7 +176,7 @@
         <div class="head">
           <p class="kicker mono">A — Por que aprender aqui</p>
           <h2 class="title split">Aqui o quadro-negro <span class="mark">é a bancada</span>.</h2>
-          <p class="lead">Nada de assistir a um monte de teoria antes de pegar na madeira. Na escola da Martelaria você aprende do jeito que os marceneiros aprendem: fazendo, errando no lugar certo e acertando com alguém do lado.</p>
+          <p class="lead m-hide">Nada de assistir a um monte de teoria antes de pegar na madeira. Na escola da Martelaria você aprende do jeito que os marceneiros aprendem: fazendo, errando no lugar certo e acertando com alguém do lado.</p>
         </div>
 
         <div class="stack" id="stack">
@@ -321,7 +325,7 @@
             <p class="kicker mono">C — Cursos</p>
             <h2 class="title split">Escolha a sua <span class="mark mark--y">ficha técnica</span>.</h2>
           </div>
-          <p class="lead">Presencial na oficina em Sorocaba ou online, de onde você estiver. Todos focados em projetos reais.</p>
+          <p class="lead m-hide">Presencial na oficina em Sorocaba ou online, de onde você estiver. Todos focados em projetos reais.</p>
         </div>
 
         <div class="rail" id="rail">
@@ -423,7 +427,7 @@
           <div class="next__body">
             <p class="mono next__tag"><span class="badge badge--y">MT-∞ · Depois do curso</span></p>
             <h3>Terminou o curso? <em class="serif">A bancada continua sua.</em></h3>
-            <p>Na oficina compartilhada da Martelaria você reserva horário e usa bancadas e máquinas profissionais. Lá quem coloca a mão na massa é você: a equipe orienta e libera o uso das máquinas, e quem quiser acompanhamento pode contratar um profissional à parte.</p>
+            <p class="m-hide">Na oficina compartilhada da Martelaria você reserva horário e usa bancadas e máquinas profissionais. Lá quem coloca a mão na massa é você: a equipe orienta e libera o uso das máquinas, e quem quiser acompanhamento pode contratar um profissional à parte.</p>
             <a class="btn btn--line" data-site="principal" data-hash="#oficina" href="https://martelaria.com.br" data-fill>Conhecer a oficina →</a>
           </div>
         </article>
@@ -443,7 +447,7 @@
             <p class="kicker mono">D — Para profissionais e empresas</p>
             <h2 class="title split">Pra quem já vive <span class="mark">de marcenaria</span>.</h2>
           </div>
-          <p class="lead">Além dos cursos, a gente acompanha profissionais, ajuda marcenarias a melhorar o processo e vai até a sua empresa treinar a equipe.</p>
+          <p class="lead m-hide">Além dos cursos, a gente acompanha profissionais, ajuda marcenarias a melhorar o processo e vai até a sua empresa treinar a equipe.</p>
         </div>
 
         <div class="pros__grid">
@@ -590,7 +594,7 @@
             <h2 class="title split">Perguntas de quem <em class="serif">ainda não começou.</em></h2>
           </div>
           <div class="faq__cta">
-            <p class="lead">Não achou a sua? Manda no WhatsApp, a gente responde rapidinho.</p>
+            <p class="lead m-hide">Não achou a sua? Manda no WhatsApp, a gente responde rapidinho.</p>
             <a href="#" class="btn btn--ink js-whatsapp" target="_blank" rel="noopener" data-fill>Perguntar no WhatsApp</a>
           </div>
         </div>
@@ -649,7 +653,7 @@
         <div class="enroll__form">
           <p class="kicker mono">H — Inscrição</p>
           <h2 class="title">Bora tirar a sua <em class="serif">carteirinha?</em></h2>
-          <p class="lead">Preencha e a gente continua a conversa no WhatsApp, com datas, valores e tudo o que você precisa saber.</p>
+          <p class="lead m-hide">Preencha e a gente continua a conversa no WhatsApp, com datas, valores e tudo o que você precisa saber.</p>
 
           <form id="form" novalidate>
             <label class="field">
@@ -789,6 +793,51 @@
   <a href="#" class="fab js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
   </a>
+
+  <!-- ============ SÓ NO CELULAR: barra de abas estilo app ============ -->
+  <nav class="tabbar" id="tabbar" aria-label="Atalhos">
+    <a href="#cursos" data-tab="cursos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>
+      <span>Cursos</span>
+    </a>
+    <a href="#teste" data-tab="teste">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.3-1.2.9-1.2 1.6v.4"/><path d="M12 16.9v.2"/></svg>
+      <span>Teste</span>
+    </a>
+    <a href="#inscricao" data-tab="inscricao" class="tabbar__cta">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.6" cy="11" r="2"/><path d="M5.8 15.6c.6-1.3 1.6-1.9 2.8-1.9s2.2.6 2.8 1.9M14 10h4M14 13.2h3"/></svg></i>
+      <span>Vaga</span>
+    </a>
+    <a href="#mural" data-tab="mural">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.8-4.8-8.6 8.8"/></svg>
+      <span>Mural</span>
+    </a>
+    <a href="#duvidas" data-tab="duvidas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5H10l-5.5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+      <span>Dúvidas</span>
+    </a>
+  </nav>
+
+  <!-- ============ SÓ NO CELULAR: gaveta do Grupo Martelaria + contato ============ -->
+  <div class="gsheet" id="gsheet" aria-hidden="true">
+    <div class="gsheet__scrim" data-close></div>
+    <div class="gsheet__panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="gsheetTitle">
+      <i class="gsheet__grab" aria-hidden="true"></i>
+      <p class="mono gsheet__k" id="gsheetTitle">Grupo Martelaria</p>
+      <div class="gsheet__sites">
+        <a data-site="design" href="https://martelariadesign.com.br"><b>Martelaria Design</b><span>Móveis planejados sob medida</span><em aria-hidden="true">↗</em></a>
+        <a class="is-current" href="#inicio" data-close><b>Escola de Marcenaria</b><span>Você está aqui</span><em aria-hidden="true">●</em></a>
+        <a data-site="principal" href="https://martelaria.com.br"><b>Martelaria</b><span>Oficina compartilhada &amp; serviços</span><em aria-hidden="true">↗</em></a>
+      </div>
+      <p class="mono gsheet__k">Fale com a gente</p>
+      <div class="gsheet__contact">
+        <a href="#" class="js-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.2z"/></svg>WhatsApp</a>
+        <a href="tel:+551533423172"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>Ligar</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Como chegar</a>
+      </div>
+      <button type="button" class="gsheet__close" data-close>Fechar</button>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

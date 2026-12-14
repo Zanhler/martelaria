@@ -41,7 +41,9 @@ $("#year").textContent = new Date().getFullYear();
 
 /* ---------- Entrada: o painel se desenha e as portas se abrem ---------- */
 const hasIntro = document.documentElement.classList.contains("has-intro");
-const INTRO_MS = 2100;
+// celular: experiência própria até 760px (barra de abas, carrosséis, entrada mais curta)
+const isMobile = matchMedia("(max-width: 760px)").matches;
+const INTRO_MS = isMobile ? 1500 : 2100;
 if (hasIntro) {
   const intro = $("#intro");
   let done = false;
@@ -473,6 +475,8 @@ const sim = (() => {
 
   [...pins, ...items].forEach((el) => el.addEventListener("click", () => pick(+el.dataset.i)));
   $("#anatReset").addEventListener("click", () => { stop(); reset(); });
+  // no celular, mexer nos cartões para o destaque automático
+  photo.addEventListener("anat:stop", stop);
 
   mark(0);
   // enquanto ninguém mexe, só destaca os pontos em sequência (sem zoom)
@@ -516,6 +520,114 @@ const sim = (() => {
 })();
 
 /* =========================================================
+   CELULAR: abas, folha "Mais", deslizar na capa e carrosséis
+   ========================================================= */
+if (isMobile) (() => {
+  const smooth = reduced ? "auto" : "smooth";
+
+  // índice do cartão alinhado ao início de um carrossel
+  const nearest = (track, items) => {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 4) return items.length - 1;
+    const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
+    let best = 0, bd = Infinity;
+    items.forEach((it, k) => { const d = Math.abs(it.getBoundingClientRect().left - left); if (d < bd) { bd = d; best = k; } });
+    return best;
+  };
+
+  /* ----- abas: marcam a seção visível ----- */
+  const tabs = $$(".tab[data-tab]");
+  const TAB_OF = { inicio: "inicio", detalhes: "detalhes", projetos: "projetos", simulador: "simulador", processo: "mais", grupo: "mais", duvidas: "mais" };
+  const setTab = (id) => tabs.forEach((t) => t.classList.toggle("is-on", t.dataset.tab === TAB_OF[id]));
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setTab(e.target.id); }), { rootMargin: "-40% 0px -55% 0px" });
+  Object.keys(TAB_OF).forEach((id) => { const s = $("#" + id); if (s) spy.observe(s); });
+  setTab("inicio");
+
+  /* ----- folha "Mais" ----- */
+  const sheet = $("#sheet"), more = $("#tabMore"), panel = $(".sheet__panel");
+  const openSheet = (open) => {
+    sheet.classList.toggle("is-open", open);
+    sheet.setAttribute("aria-hidden", String(!open));
+    more.setAttribute("aria-expanded", String(open));
+    more.classList.toggle("is-open", open);
+  };
+  more.addEventListener("click", () => openSheet(!sheet.classList.contains("is-open")));
+  $$("[data-close]", sheet).forEach((el) => el.addEventListener("click", () => openSheet(false)));
+  $$(".sheet__panel a, .tabbar a").forEach((a) => a.addEventListener("click", () => openSheet(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") openSheet(false); });
+  // arrastar a folha para baixo fecha
+  let y0 = null;
+  panel.addEventListener("touchstart", (e) => (y0 = e.touches[0].clientY), { passive: true });
+  panel.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    panel.style.transition = "none";
+    panel.style.translate = `0 ${Math.max(0, e.touches[0].clientY - y0)}px`;
+  }, { passive: true });
+  panel.addEventListener("touchend", (e) => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0;
+    y0 = null;
+    panel.style.transition = panel.style.translate = "";
+    if (dy > 70) openSheet(false);
+  });
+
+  /* ----- capa: deslizar troca o projeto ----- */
+  const hero = $(".hero");
+  let sx = 0, sy = 0;
+  hero.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) $(dx < 0 ? "#heroNext" : "#heroPrev").click();
+  });
+
+  /* ----- pontinhos dos carrosséis ----- */
+  const dots = (track, items) => {
+    if (!track || items.length < 2) return;
+    const box = document.createElement("div");
+    box.className = "mdots";
+    box.setAttribute("aria-hidden", "true");
+    const ds = items.map(() => box.appendChild(document.createElement("i")));
+    track.after(box);
+    const upd = () => { const i = nearest(track, items); ds.forEach((d, k) => d.classList.toggle("is-on", k === i)); };
+    track.addEventListener("scroll", upd, { passive: true });
+    upd();
+  };
+  dots($("#gal"), $$("#gal .g"));
+  dots($("#procList"), $$("#procList li"));
+  dots($(".group__grid"), $$(".gpanel"));
+
+  /* ----- detalhes: cartões sincronizados com os pontos da foto ----- */
+  const strip = $("#anatList"), cards = $$("#anatList li"), photo = $("#anatPhoto");
+  if (strip && cards.length) {
+    let progAt = 0, settle;
+    const scrollToCard = (li) => {
+      progAt = Date.now();
+      const left = strip.scrollLeft + li.getBoundingClientRect().left - strip.getBoundingClientRect().left - parseFloat(getComputedStyle(strip).paddingLeft);
+      strip.scrollTo({ left, behavior: smooth });
+    };
+    // ponto tocado ou destaque automático: o cartão correspondente vem para a vista
+    new MutationObserver(() => { const on = cards.find((c) => c.classList.contains("is-on")); if (on) scrollToCard(on); })
+      .observe(strip, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    strip.addEventListener("touchstart", () => photo.dispatchEvent(new Event("anat:stop")), { passive: true });
+    // cartão arrastado até o início: aproxima o ponto dele na foto
+    strip.addEventListener("scroll", () => {
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (Date.now() - progAt < 900) return;
+        const i = nearest(strip, cards);
+        if (!cards[i].classList.contains("is-on")) cards[i].click();
+      }, 140);
+    }, { passive: true });
+  }
+
+  /* ----- simulador: cada passo começa no topo do painel ----- */
+  const simPanel = $(".sim__panel");
+  ["#simNext", "#simBack"].forEach((s) => $(s).addEventListener("click", () => {
+    const top = simPanel.getBoundingClientRect().top, hdr = $("#header").offsetHeight;
+    if (top < hdr) scrollTo({ top: scrollY + top - hdr - 8, behavior: smooth });
+  }));
+})();
+
+/* =========================================================
    ANIMAÇÕES
    ========================================================= */
 if (hasGsap && !reduced) {
@@ -527,7 +639,7 @@ if (hasGsap && !reduced) {
     .from(".hero__media", { clipPath: "inset(0 0 0 100%)", duration: 1.4, ease: "power4.inOut" })
     .from(".hero__tag, .hero__title, .hero__lead, .hero__ctas", { y: 18, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.2)
     .from(".hero__bar > *", { y: 16, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.8);
-  gsap.to(".hero__media", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  if (!isMobile) gsap.to(".hero__media", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   // blocos que entram ao rolar
   $$(".head, .faq__side").forEach((h) => gsap.from(h.children, {
