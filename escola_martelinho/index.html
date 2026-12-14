@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martelaria · Escola de Marcenaria | Cursos em Sorocaba e Online</title>
+  <meta name="description" content="Martelaria · Escola de Marcenaria. Curso básico para iniciantes, curso avançado e curso de projeto (SketchUp), além de mentoria, consultoria e treinamento in company. Aulas práticas em oficina profissional em Sorocaba e online." />
+  <meta name="theme-color" content="#10162B" />
+  <meta property="og:title" content="Martelaria · Escola de Marcenaria — Aprenda a fazer com as próprias mãos" />
+  <meta property="og:description" content="Cursos de marcenaria presenciais em Sorocaba e online, mentoria, consultoria e treinamento in company. Prática desde a primeira aula, em oficina profissional." />
+  <meta property="og:image" content="assets/img/aluno-gaveteiro.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER: régua de 0 a 100 cm -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__hand">medindo duas vezes…</p>
+      <div class="loader__ruler">
+        <div class="loader__ticks"></div>
+        <div class="loader__fill" id="loaderFill"></div>
+      </div>
+      <div class="loader__meta mono">
+        <span>Martelaria · Escola de Marcenaria</span>
+        <span><b id="loaderCount">0</b> cm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DO ECOSSISTEMA: liga os 3 sites da Martelaria -->
+  <nav class="eco" aria-label="Sites da Martelaria">
+    <div class="eco__inner">
+      <span class="eco__label mono">Grupo Martelaria</span>
+      <a class="eco__link" data-site="design" href="https://martelariadesign.com.br"><b>Martelaria Design</b><span>Móveis sob medida</span></a>
+      <a class="eco__link is-current" data-site="escola" href="https://escolademarcenaria.com.br" aria-current="page"><b>Escola de Marcenaria</b><span>Cursos</span></a>
+      <a class="eco__link" data-site="principal" href="https://martelaria.com.br"><b>Martelaria</b><span>Oficina &amp; Serviços</span></a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <a href="#inicio" class="brand" aria-label="Martelaria · Escola de Marcenaria, início">
+      <img src="assets/logo.svg" alt="" width="38" height="38" />
+      <span class="brand__text">
+        <strong>Martelaria</strong>
+        <small>Escola de Marcenaria</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#metodo">Método</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#profissionais">Empresas</a>
+      <a href="#teste">Qual curso?</a>
+      <a href="#mural">Mural</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="header__actions">
+      <span class="pill"><i></i>Inscrições abertas</span>
+      <a href="#inscricao" class="btn btn--red btn--sm">Garantir vaga</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div class="mmenu" id="mmenu">
+    <nav>
+      <a href="#metodo"><span class="mono">A</span>Método</a>
+      <a href="#cursos"><span class="mono">B</span>Cursos</a>
+      <a href="#profissionais"><span class="mono">C</span>Empresas</a>
+      <a href="#teste"><span class="mono">D</span>Qual curso?</a>
+      <a href="#mural"><span class="mono">E</span>Mural</a>
+      <a href="#duvidas"><span class="mono">F</span>Dúvidas</a>
+      <a href="#inscricao"><span class="mono">G</span>Inscrição</a>
+    </nav>
+    <p class="mmenu__hand">bora pra bancada →</p>
+  </div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <canvas class="hero__sketch" id="sketch" aria-hidden="true"></canvas>
+
+      <div class="hero__frame" aria-hidden="true">
+        <span class="mono">Folha 01</span>
+        <span class="mono">Escala 1:1</span>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow mono reveal"><span class="dot"></span>Escola de Marcenaria · Sorocaba &amp; online</p>
+
+          <h1 class="hero__title" id="heroTitle">
+            <span class="hl"><span class="vf">Aprenda</span> <span class="vf">a</span> <span class="vf">fazer</span></span>
+            <span class="hl"><span class="vf">com</span> <span class="vf">as</span> <span class="vf">próprias</span></span>
+            <span class="hl hl--last">
+              <span class="circled">
+                <em class="serif">mãos.</em>
+                <svg class="pencil pencil--circle" viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M40 78C30 36 120 14 196 18c78 4 116 34 108 64-9 34-92 48-170 44C66 122 18 104 26 72c6-24 52-40 112-44"/>
+                </svg>
+              </span>
+              <span class="hand hero__note">← sim, as suas!</span>
+            </span>
+          </h1>
+
+          <p class="hero__lead reveal">A escola da <strong>Martelaria</strong>. Aulas práticas numa oficina profissional, com quem vive de marcenaria. Você chega sem saber ligar uma serra e sai com a peça pronta, e com vontade de fazer a próxima.</p>
+
+          <div class="hero__ctas reveal">
+            <a href="#teste" class="btn btn--ink btn--lg" data-fill>Descobrir meu curso <span class="arrow">↓</span></a>
+            <a href="#" class="btn btn--line btn--lg js-whatsapp" target="_blank" rel="noopener" data-fill>Falar no WhatsApp</a>
+          </div>
+
+          <ul class="proof reveal">
+            <li><strong>4,8<small>★</small></strong><span>no Google</span></li>
+            <li><strong>91</strong><span>avaliações</span></li>
+            <li><strong>13,7 mil</strong><span>no Instagram</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="false">
+          <figure class="snap snap--a" data-depth="18">
+            <i class="tape tape--tl"></i><i class="tape tape--br"></i>
+            <img src="assets/img/aluno-gaveteiro.jpg" alt="Aluno sorrindo ao lado do gaveteiro de MDF que construiu" style="object-position:50% 32%" width="720" height="450" />
+            <figcaption class="hand">a 1ª peça a gente nunca esquece</figcaption>
+          </figure>
+          <figure class="snap snap--b" data-depth="34">
+            <i class="tape tape--t"></i>
+            <img src="assets/img/furadeira-bancada.jpg" alt="Aluno usando a furadeira de bancada, com óculos de proteção" style="object-position:50% 32%" width="540" height="338" loading="lazy" />
+          </figure>
+          <span class="hand hero__tag">sem experiência?<br/>perfeito.</span>
+        </div>
+      </div>
+
+      <!-- carimbo / legenda de desenho técnico -->
+      <div class="titleblock mono" aria-hidden="true">
+        <div><span>Projeto</span><b>Você</b></div>
+        <div><span>Escola</span><b>Martelaria</b></div>
+        <div><span>Local</span><b>Sorocaba-SP</b></div>
+        <div><span>Data</span><b id="tbDate">—</b></div>
+      </div>
+
+      <a href="#porque" class="hero__scroll mono" aria-label="Rolar para baixo"><span>role</span><i></i></a>
+    </section>
+
+    <!-- FITA MÉTRICA / TICKER -->
+    <div class="tapeline" aria-hidden="true">
+      <div class="tapeline__track" id="ticker">
+        <span>Curso básico · 18 h</span><b>|</b>
+        <span>Materiais inclusos</span><b>|</b>
+        <span>Curso avançado</span><b>|</b>
+        <span>Projeto de móveis no SketchUp</span><b>|</b>
+        <span>Mentoria</span><b>|</b>
+        <span>Treinamento in company</span><b>|</b>
+        <span>Encaixes</span><b>|</b>
+        <span>Acabamento</span><b>|</b>
+        <span>Plano de corte</span><b>|</b>
+        <span>Uso seguro das máquinas</span><b>|</b>
+        <span>Montador de móveis</span><b>|</b>
+      </div>
+    </div>
+
+    <!-- ================= POR QUE ================= -->
+    <section class="why section" id="porque">
+      <div class="container">
+        <div class="head">
+          <p class="kicker mono">A — Por que aprender aqui</p>
+          <h2 class="title split">Aqui o quadro-negro <span class="mark">é a bancada</span>.</h2>
+          <p class="lead">Nada de assistir a um monte de teoria antes de pegar na madeira. Na escola da Martelaria você aprende do jeito que os marceneiros aprendem: fazendo, errando no lugar certo e acertando com alguém do lado.</p>
+        </div>
+
+        <div class="stack" id="stack">
+          <article class="card" style="--i:0">
+            <span class="card__n">01</span>
+            <div>
+              <h3>Prática desde a primeira aula</h3>
+              <p>A teoria aparece quando você precisa dela, com a peça na mão. É assim que fixa.</p>
+            </div>
+            <figure class="card__pic" style="--r:-3deg"><img src="assets/img/bancada-montagem.jpg" alt="Alunos preparando peças de MDF nas bancadas" style="object-position:50% 32%" loading="lazy" /></figure>
+          </article>
+          <article class="card" style="--i:1">
+            <span class="card__n">02</span>
+            <div>
+              <h3>Oficina profissional de verdade</h3>
+              <p>As mesmas bancadas e máquinas que marceneiros usam todo dia na Martelaria. Nada de kit de brinquedo.</p>
+            </div>
+            <figure class="card__pic" style="--r:3deg"><img src="assets/img/chapa-mesa-corte.jpg" alt="Chapa de MDF sendo posicionada na mesa de corte" style="object-position:50% 45%" loading="lazy" /></figure>
+          </article>
+          <article class="card" style="--i:2">
+            <span class="card__n">03</span>
+            <div>
+              <h3>Segurança antes de ligar qualquer máquina</h3>
+              <p>Você aprende o uso correto e seguro de cada ferramenta antes de usar. Confiança vem daí.</p>
+            </div>
+            <figure class="card__pic" style="--r:-3deg"><img src="assets/img/orientacao-serra.jpg" alt="Instrutor orientando aluna na serra, com óculos de proteção" style="object-position:50% 32%" loading="lazy" /></figure>
+          </article>
+          <article class="card" style="--i:3">
+            <span class="card__n">04</span>
+            <div>
+              <h3>A peça vai pra casa com você</h3>
+              <p>Cada curso termina com algo pronto. E o orgulho de dizer “fui eu que fiz” não tem preço.</p>
+            </div>
+            <figure class="card__pic" style="--r:3deg"><img src="assets/img/aluno-gaveteiro-2.jpg" alt="Aluno mostrando o gaveteiro que construiu" style="object-position:50% 32%" loading="lazy" /></figure>
+          </article>
+          <article class="card card--red" style="--i:4">
+            <span class="card__n">05</span>
+            <div>
+              <h3>Depois do curso, você não fica sozinho</h3>
+              <p>Todo aluno tem assessoria gratuita nos próximos projetos: ajuda pra calcular material e tirar dúvidas. E a oficina compartilhada fica aberta pra você continuar construindo.</p>
+            </div>
+            <figure class="card__pic" style="--r:-3deg"><img src="assets/img/turma-bancadas.jpg" alt="Turma montando gaveteiros nas bancadas" style="object-position:50% 32%" loading="lazy" /></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MÉTODO: VISTA EXPLODIDA ================= -->
+    <section class="blueprint" id="metodo">
+      <div class="blueprint__pin" id="bpPin">
+        <div class="container blueprint__grid">
+          <div class="bp-copy">
+            <p class="kicker mono">B — O método</p>
+            <h2 class="title">Do zero à peça pronta, <em class="serif">em cinco etapas.</em></h2>
+            <ol class="bp-steps" id="bpSteps">
+              <li class="is-active"><span class="mono">01</span><div><strong>Projetar</strong><p>Entender a peça antes de cortar: medidas, encaixes e lista de material.</p></div></li>
+              <li><span class="mono">02</span><div><strong>Medir &amp; cortar</strong><p>Plano de corte e uso seguro da serra. Mede duas vezes, corta uma.</p></div></li>
+              <li><span class="mono">03</span><div><strong>Furar &amp; encaixar</strong><p>Cavilhas, furação e o momento em que as peças começam a conversar.</p></div></li>
+              <li><span class="mono">04</span><div><strong>Montar</strong><p>Colagem, esquadro e aperto. A peça ganha corpo na sua frente.</p></div></li>
+              <li><span class="mono">05</span><div><strong>Acabar</strong><p>Lixa, fita de borda e acabamento. Pronta pra ir pra casa.</p></div></li>
+            </ol>
+            <div class="bp-progress mono"><span id="bpNum">01</span> / 05<i><b id="bpBar"></b></i></div>
+          </div>
+
+          <div class="bp-draw">
+            <svg class="stool" id="stool" viewBox="0 0 600 600" role="img" aria-label="Desenho técnico de um banquinho de madeira sendo montado em vista explodida">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+                </pattern>
+                <pattern id="grain" width="40" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M0 5c10-3 20 3 40 0" stroke="#fff" stroke-opacity=".22" fill="none"/>
+                </pattern>
+              </defs>
+
+              <!-- linhas de centro -->
+              <g class="bp-axis">
+                <line x1="300" y1="40" x2="300" y2="560"/>
+                <line x1="60" y1="470" x2="540" y2="470"/>
+              </g>
+
+              <!-- peças -->
+              <g class="pc" id="pcLegL">
+                <rect x="170" y="206" width="34" height="250" fill="url(#grain)"/>
+                <rect x="170" y="206" width="34" height="250"/>
+                <text x="187" y="330" class="pc__lbl" transform="rotate(-90 187 330)">P2 · PERNA</text>
+              </g>
+              <g class="pc" id="pcLegR">
+                <rect x="396" y="206" width="34" height="250" fill="url(#grain)"/>
+                <rect x="396" y="206" width="34" height="250"/>
+                <text x="413" y="330" class="pc__lbl" transform="rotate(-90 413 330)">P3 · PERNA</text>
+              </g>
+              <g class="pc" id="pcApron">
+                <rect x="204" y="206" width="192" height="30" fill="url(#hatch)"/>
+                <rect x="204" y="206" width="192" height="30"/>
+                <text x="300" y="225" class="pc__lbl" text-anchor="middle">P4 · SAIA</text>
+              </g>
+              <g class="pc" id="pcRail">
+                <rect x="204" y="360" width="192" height="26" fill="url(#hatch)"/>
+                <rect x="204" y="360" width="192" height="26"/>
+                <text x="300" y="378" class="pc__lbl" text-anchor="middle">P5 · TRAVESSA</text>
+              </g>
+              <g class="pc pc--dowel" id="pcDowels">
+                <rect x="181" y="190" width="12" height="30" rx="6"/>
+                <rect x="407" y="190" width="12" height="30" rx="6"/>
+                <rect x="194" y="367" width="20" height="12" rx="6"/>
+                <rect x="386" y="367" width="20" height="12" rx="6"/>
+              </g>
+              <g class="pc" id="pcSeat">
+                <rect x="130" y="170" width="340" height="36" rx="4" fill="url(#grain)"/>
+                <rect x="130" y="170" width="340" height="36" rx="4"/>
+                <text x="300" y="193" class="pc__lbl" text-anchor="middle">P1 · ASSENTO 400 × 300 × 36</text>
+              </g>
+
+              <!-- cotas -->
+              <g class="dim" id="dimW">
+                <path d="M130 130V150M470 130V150M130 140H470"/>
+                <path d="M138 134l-8 6 8 6M462 134l8 6-8 6"/>
+                <text x="300" y="128" text-anchor="middle">400 mm</text>
+              </g>
+              <g class="dim" id="dimH">
+                <path d="M500 170H520M500 456H520M510 170V456"/>
+                <path d="M504 178l6-8 6 8M504 448l6 8 6-8"/>
+                <text x="530" y="318" transform="rotate(90 530 318)" text-anchor="middle">450 mm</text>
+              </g>
+
+              <!-- carimbo de aprovado -->
+              <g class="stamp" id="stamp">
+                <circle cx="470" cy="530" r="54"/>
+                <circle cx="470" cy="530" r="46"/>
+                <text x="470" y="524" text-anchor="middle">PEÇA</text>
+                <text x="470" y="546" text-anchor="middle">PRONTA ✓</text>
+              </g>
+            </svg>
+            <p class="bp-caption mono">Vista frontal · banquinho · desenho sem escala</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CURSOS (scroll horizontal) ================= -->
+    <section class="courses section" id="cursos">
+      <div class="container">
+        <div class="courses__head">
+          <div>
+            <p class="kicker mono">C — Cursos</p>
+            <h2 class="title split">Escolha a sua <span class="mark mark--y">ficha técnica</span>.</h2>
+          </div>
+          <p class="lead">Presencial na oficina em Sorocaba ou online, de onde você estiver. Todos focados em projetos reais.</p>
+        </div>
+
+        <div class="rail" id="rail">
+          <div class="rail__track" id="railTrack">
+
+            <article class="sheet">
+              <header class="sheet__top mono"><span>MT-01</span><span class="badge">Presencial · Iniciante</span></header>
+              <div class="sheet__img"><img src="assets/img/turma-bancadas.jpg" alt="Turma do Curso Básico montando gaveteiros" style="object-position:50% 52%" loading="lazy" /></div>
+              <h3>Curso Básico</h3>
+              <p>18 h de mão na massa. Você sai com um móvel feito por você.</p>
+              <dl class="spec">
+                <div><dt>Turmas</dt><dd>Noturna ou intensivo</dd></div>
+                <div><dt>Inclui</dt><dd>Materiais + apostila</dd></div>
+              </dl>
+              <p class="sheet__note"><span class="badge badge--y">Suporte</span>Assessoria gratuita depois do curso</p>
+              <div class="sheet__foot"><span class="sheet__ask">Turmas todo mês</span><a href="#inscricao" class="btn btn--ink btn--sm" data-course="Curso Básico" data-fill>Quero uma vaga</a></div>
+            </article>
+
+            <article class="sheet">
+              <header class="sheet__top mono"><span>MT-02</span><span class="badge">Presencial · Avançado</span></header>
+              <div class="sheet__img"><img src="assets/img/furadeira-bancada.jpg" alt="Alunos usando a furadeira de bancada com orientação" loading="lazy" /></div>
+              <h3>Curso Avançado</h3>
+              <p>Técnicas refinadas e projetos mais complexos, para quem já tem base.</p>
+              <dl class="spec">
+                <div><dt>Modalidade</dt><dd>Presencial · Sorocaba</dd></div>
+                <div><dt>Para quem</dt><dd>Quem já tem base</dd></div>
+              </dl>
+              <!-- PENDENTE: conteúdo da instituição social a ser enviado pela cliente -->
+              <p class="sheet__note"><span class="badge badge--y">Projeto social</span>Detalhes em breve</p>
+              <div class="sheet__foot"><span class="sheet__ask">Próximas turmas</span><a href="#inscricao" class="btn btn--ink btn--sm" data-course="Curso Avançado" data-fill>Quero uma vaga</a></div>
+            </article>
+
+            <article class="sheet sheet--feat">
+              <header class="sheet__top mono"><span>MT-03</span><span class="badge badge--red">Online · Destaque</span></header>
+              <div class="sheet__img"><img src="assets/img/aula-turma.jpg" alt="Turma assistindo aula de projeto de móveis" loading="lazy" /></div>
+              <h3>Curso de Projeto · SketchUp</h3>
+              <p>Modelagem 3D, detalhamento e lista de corte para produção.</p>
+              <dl class="spec">
+                <div><dt>Modalidade</dt><dd>Online</dd></div>
+                <div><dt>Você sai com</dt><dd>Projeto + lista de corte</dd></div>
+              </dl>
+              <p class="sheet__note">ou R$ 799 à vista</p>
+              <div class="sheet__foot"><span class="sheet__price"><small>12x</small> R$ 79,90</span><a href="#inscricao" class="btn btn--red btn--sm" data-course="Curso de Projeto (SketchUp)" data-fill>Inscrever</a></div>
+            </article>
+
+            <!-- PENDENTE: confirmar com a cliente modalidade, carga horária e conteúdo do curso de montador -->
+            <article class="sheet">
+              <header class="sheet__top mono"><span>MT-04</span><span class="badge">Profissão</span></header>
+              <div class="sheet__img"><img src="assets/img/turma-montador.jpg" alt="Turma do Curso de Montador de Móveis reunida na oficina" loading="lazy" style="object-position:50% 40%" /></div>
+              <h3>Montador de Móveis</h3>
+              <p>Leitura de projeto, ferragens, ajustes e acabamento final.</p>
+              <dl class="spec">
+                <div><dt>Foco</dt><dd>Montagem de móveis</dd></div>
+                <div><dt>Para quem</dt><dd>Quem quer atuar na área</dd></div>
+              </dl>
+              <p class="sheet__note">Datas e formato sob consulta</p>
+              <div class="sheet__foot"><span class="sheet__ask">Próximas turmas</span><a href="#inscricao" class="btn btn--ink btn--sm" data-course="Curso de Montador de Móveis" data-fill>Saber mais</a></div>
+            </article>
+
+          </div>
+        </div>
+        <div class="rail__meta mono"><span>Arraste para o lado</span><i><b id="railBar"></b></i></div>
+
+        <!-- como são as turmas presenciais: faixa de agenda colada às fichas -->
+        <div class="agenda" id="agenda">
+          <div class="agenda__head">
+            <p class="mono agenda__k">Turmas presenciais</p>
+            <p class="agenda__t">Escolha o ritmo que cabe na sua rotina.</p>
+            <p class="agenda__s">Materiais e apostila inclusos.</p>
+          </div>
+
+          <article class="ag">
+            <div class="ag__vis" aria-hidden="true">
+              <div class="ag__row"><span class="mono">Sem 1</span><i></i><i></i><i></i></div>
+              <div class="ag__row"><span class="mono">Sem 2</span><i></i><i></i><i></i></div>
+            </div>
+            <div class="ag__txt">
+              <h3>Turma noturna <small class="mono">todo mês</small></h3>
+              <p>6 aulas à noite: 3 numa semana e 3 na seguinte.</p>
+              <a href="#" class="btn btn--y btn--sm" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Martelaria · Escola de Marcenaria e quero saber quando começa a próxima turma NOTURNA do Curso Básico (6 aulas em 2 semanas)." data-fill>Próxima turma</a>
+            </div>
+          </article>
+
+          <article class="ag">
+            <div class="ag__vis" aria-hidden="true">
+              <div class="ag__row"><span class="mono">Fim de semana</span><i class="ag__day">S</i><i class="ag__day">D</i></div>
+            </div>
+            <div class="ag__txt">
+              <h3>Intensivo <small class="mono">sob demanda</small></h3>
+              <p>Sábado e domingo, num fim de semana só.</p>
+              <a href="#" class="btn btn--line btn--sm" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Martelaria · Escola de Marcenaria e tenho interesse no INTENSIVO DE FIM DE SEMANA do Curso Básico (sábado e domingo). Quando tem a próxima turma?" data-fill>Tenho interesse</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- próximo passo: oficina compartilhada (site principal) -->
+        <article class="next">
+          <div class="next__img"><img src="assets/img/bancadas-espaco-novo.jpg" alt="Alunos montando móveis nas bancadas do espaço novo da oficina" loading="lazy" style="object-position:50% 55%" /></div>
+          <div class="next__body">
+            <p class="mono next__tag"><span class="badge badge--y">MT-∞ · Depois do curso</span></p>
+            <h3>Terminou o curso? <em class="serif">A bancada continua sua.</em></h3>
+            <p>Na oficina compartilhada da Martelaria você reserva horário e usa bancadas e máquinas profissionais. Lá quem coloca a mão na massa é você: a equipe orienta e libera o uso das máquinas, e quem quiser acompanhamento pode contratar um profissional à parte.</p>
+            <a class="btn btn--line" data-site="principal" data-hash="#oficina" href="https://martelaria.com.br" data-fill>Conhecer a oficina →</a>
+          </div>
+        </article>
+
+        <div class="courses__cta">
+          <p class="hand">ainda na dúvida?</p>
+          <a href="#teste" class="btn btn--ink btn--lg" data-fill>Fazer o teste de 30 segundos ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFISSIONAIS E EMPRESAS ================= -->
+    <section class="pros section" id="profissionais">
+      <div class="container">
+        <div class="head head--row">
+          <div>
+            <p class="kicker mono">D — Para profissionais e empresas</p>
+            <h2 class="title split">Pra quem já vive <span class="mark">de marcenaria</span>.</h2>
+          </div>
+          <p class="lead">Além dos cursos, a gente acompanha profissionais, ajuda marcenarias a melhorar o processo e vai até a sua empresa treinar a equipe.</p>
+        </div>
+
+        <div class="pros__grid">
+          <article class="pro">
+            <header class="sheet__top mono"><span>PR-01</span><span class="badge">Individual</span></header>
+            <svg class="pro__ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="8"/><path d="M8 50c0-9 6-15 14-15s14 6 14 15"/><path d="M40 26h16M40 34h12M40 42h16"/></svg>
+            <h3>Mentoria</h3>
+            <p>Acompanhamento para profissionais da área: tire dúvidas de projeto, produção e técnica com quem faz isso todo dia.</p>
+            <dl class="spec">
+              <div><dt>Para quem</dt><dd>Profissionais da área</dd></div>
+              <div><dt>Formato</dt><dd>Sob consulta</dd></div>
+            </dl>
+            <div class="pro__ctas">
+              <a href="#" class="btn btn--ink btn--block" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Martelaria · Escola de Marcenaria e quero saber sobre a Mentoria para profissionais." data-fill>Falar sobre mentoria</a>
+              <a href="#inscricao" class="link" data-course="Mentoria">ou preencher o formulário ↓</a>
+            </div>
+          </article>
+
+          <article class="pro">
+            <header class="sheet__top mono"><span>PR-02</span><span class="badge">Marcenarias</span></header>
+            <svg class="pro__ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="36" rx="3"/><path d="M16 36l10-10 8 6 14-14"/><path d="M24 54h16M32 46v8"/></svg>
+            <h3>Consultoria</h3>
+            <p>Para marcenarias e profissionais: olhar de fora sobre processos, projetos e produção, para trabalhar melhor e com menos desperdício.</p>
+            <dl class="spec">
+              <div><dt>Para quem</dt><dd>Marcenarias e profissionais</dd></div>
+              <div><dt>Formato</dt><dd>Sob consulta</dd></div>
+            </dl>
+            <div class="pro__ctas">
+              <a href="#" class="btn btn--ink btn--block" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Martelaria · Escola de Marcenaria e quero saber sobre a Consultoria para marcenarias." data-fill>Falar sobre consultoria</a>
+              <a href="#inscricao" class="link" data-course="Consultoria">ou preencher o formulário ↓</a>
+            </div>
+          </article>
+
+          <article class="pro pro--blue">
+            <header class="sheet__top mono"><span>PR-03</span><span class="badge badge--y">Na sua empresa</span></header>
+            <svg class="pro__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54h52M10 54V26l14-8v10l14-8v10l14-8v32"/><path d="M20 44h6M32 44h6M44 44h6"/></svg>
+            <h3>Treinamento in company</h3>
+            <p>A equipe vai até a sua empresa e treina os profissionais no uso das máquinas, em projetos e em serviços específicos.</p>
+            <dl class="spec">
+              <div><dt>Para quem</dt><dd>Empresas e equipes</dd></div>
+              <div><dt>Onde</dt><dd>Na sua empresa</dd></div>
+            </dl>
+            <div class="pro__ctas">
+              <a href="#" class="btn btn--y btn--block" target="_blank" rel="noopener" data-wa="Olá! Vim pelo site da Martelaria · Escola de Marcenaria e quero saber sobre Treinamento in company para a minha equipe." data-fill>Pedir proposta</a>
+              <a href="#inscricao" class="link" data-course="Treinamento in company">ou preencher o formulário ↓</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTE: QUAL CURSO? ================= -->
+    <section class="quiz section" id="teste">
+      <div class="container quiz__grid">
+        <div class="quiz__intro">
+          <p class="kicker mono">E — 30 segundos</p>
+          <h2 class="title">Qual curso é <em class="serif">a sua cara?</em></h2>
+          <p class="lead">Três perguntas e a gente te indica por onde começar. Sem cadastro.</p>
+          <ol class="quiz__dots" id="quizDots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+        </div>
+
+        <div class="quiz__box" id="quiz">
+          <div class="q is-active" data-q="0">
+            <p class="q__n mono">Pergunta 1 de 3</p>
+            <h3>O que você mais quer fazer?</h3>
+            <div class="q__opts">
+              <button type="button" data-v="basico"><span class="q__k mono">A</span>Começar do zero e construir com as mãos</button>
+              <button type="button" data-v="avancado"><span class="q__k mono">B</span>Evoluir: técnicas e projetos mais complexos</button>
+              <button type="button" data-v="projeto"><span class="q__k mono">C</span>Projetar móveis no computador</button>
+              <button type="button" data-v="montador"><span class="q__k mono">D</span>Trabalhar com montagem de móveis</button>
+            </div>
+          </div>
+          <div class="q" data-q="1">
+            <p class="q__n mono">Pergunta 2 de 3</p>
+            <h3>Qual a sua experiência hoje?</h3>
+            <div class="q__opts">
+              <button type="button" data-v="zero" data-level="Nunca usei uma serra"><span class="q__k mono">A</span>Nunca usei uma serra na vida</button>
+              <button type="button" data-v="hobby" data-level="Faço umas coisas em casa"><span class="q__k mono">B</span>Faço umas coisas em casa</button>
+              <button type="button" data-v="pro" data-level="Trabalho com marcenaria/projeto"><span class="q__k mono">C</span>Trabalho com marcenaria ou projeto</button>
+            </div>
+          </div>
+          <div class="q" data-q="2">
+            <p class="q__n mono">Pergunta 3 de 3</p>
+            <h3>Onde você prefere aprender?</h3>
+            <div class="q__opts">
+              <button type="button" data-v="presencial"><span class="q__k mono">A</span>Na oficina, em Sorocaba</button>
+              <button type="button" data-v="online"><span class="q__k mono">B</span>De casa, online</button>
+              <button type="button" data-v="tanto"><span class="q__k mono">C</span>Tanto faz</button>
+            </div>
+          </div>
+
+          <div class="q q--result" data-q="3" aria-live="polite">
+            <p class="q__n mono">Seu ponto de partida</p>
+            <div class="result">
+              <span class="result__stamp mono">Indicado<br/>pra você</span>
+              <h3 id="resTitle">—</h3>
+              <p id="resText">—</p>
+              <div class="result__ctas">
+                <a href="#" id="resWhats" class="btn btn--y btn--lg" target="_blank" rel="noopener" data-fill>Quero esse curso →</a>
+                <button type="button" class="link" id="quizRestart">refazer o teste</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MURAL ================= -->
+    <section class="mural section" id="mural">
+      <div class="container">
+        <div class="head head--row">
+          <div>
+            <p class="kicker mono">F — Mural da oficina</p>
+            <h2 class="title split">Gente comum, <span class="mark">serragem de verdade</span>.</h2>
+          </div>
+          <p class="hand mural__hint">arraste as fotos ↘</p>
+        </div>
+
+        <div class="board" id="board">
+          <figure class="pol" style="--x:2%;--y:4%;--r:-6deg"><img src="assets/img/turma-bancadas.jpg" alt="Turma montando gaveteiros nas bancadas" loading="lazy" draggable="false"/><figcaption class="hand">turma na bancada</figcaption></figure>
+          <figure class="pol" style="--x:25%;--y:22%;--r:4deg"><img src="assets/img/orientacao-serra.jpg" alt="Instrutor orientando aluna na serra" style="object-position:50% 32%" loading="lazy" draggable="false"/><figcaption class="hand">segurança primeiro</figcaption></figure>
+          <figure class="pol" style="--x:48%;--y:0%;--r:-3deg"><img src="assets/img/chapa-mesa-corte.jpg" alt="Chapa de MDF na mesa de corte" loading="lazy" draggable="false"/><figcaption class="hand">mede duas, corta uma</figcaption></figure>
+          <figure class="pol" style="--x:72%;--y:4%;--r:6deg"><img src="assets/img/fita-de-borda.jpg" alt="Alunos passando fita de borda na coladeira" loading="lazy" draggable="false" style="object-position:45% 50%"/><figcaption class="hand">fita de borda!</figcaption></figure>
+          <figure class="pol" style="--x:8%;--y:52%;--r:5deg"><img src="assets/img/furadeira-bancada.jpg" alt="Aluno furando peça na furadeira de bancada" style="object-position:50% 32%" loading="lazy" draggable="false"/><figcaption class="hand">furadeira de bancada</figcaption></figure>
+          <figure class="pol" style="--x:38%;--y:50%;--r:-5deg"><img src="assets/img/aluno-gaveteiro-2.jpg" alt="Aluno com o gaveteiro pronto" style="object-position:50% 32%" loading="lazy" draggable="false"/><figcaption class="hand">fui eu que fiz 👍</figcaption></figure>
+          <figure class="pol" style="--x:64%;--y:56%;--r:3deg"><img src="assets/img/aula-turma.jpg" alt="Aula de projeto de móveis" loading="lazy" draggable="false"/><figcaption class="hand">aula de projeto</figcaption></figure>
+        </div>
+
+        <div class="counters">
+          <div><strong><span class="count" data-to="4.8" data-dec="1">0</span><small>/5</small></strong><span>nota no Google</span></div>
+          <div><strong><span class="count" data-to="91">0</span></strong><span>avaliações</span></div>
+          <div><strong><span class="count" data-to="13.7" data-dec="1">0</span><small>mil</small></strong><span>makers no Instagram</span></div>
+          <div><strong><span class="count" data-to="100">0</span><small>%</small></strong><span>mão na massa</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DÚVIDAS ================= -->
+    <section class="faq section" id="duvidas">
+      <div class="container">
+        <div class="faq__head">
+          <div>
+            <p class="kicker mono">G — Dúvidas</p>
+            <h2 class="title split">Perguntas de quem <em class="serif">ainda não começou.</em></h2>
+          </div>
+          <div class="faq__cta">
+            <p class="lead">Não achou a sua? Manda no WhatsApp, a gente responde rapidinho.</p>
+            <a href="#" class="btn btn--ink js-whatsapp" target="_blank" rel="noopener" data-fill>Perguntar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="acc acc--2" id="acc">
+          <div class="acc__col">
+          <details>
+            <summary><span class="mono">01</span>Preciso ter conhecimento para fazer o curso? <i></i></summary>
+            <div class="acc__body"><p>Não precisa. O Curso Básico começa do zero, com orientação sobre o uso seguro de cada máquina antes de você ligar qualquer uma. Se você já tem base, o Curso Avançado é o próximo passo.</p></div>
+          </details>
+          <details>
+            <summary><span class="mono">02</span>Dá para aprender em 18 horas? <i></i></summary>
+            <div class="acc__body"><p>Dá, porque o curso é bem prático: é mão na massa do começo ao fim, e todo mundo sai com um móvel feito pelas próprias mãos. A apostila acompanha o curso e serve de leitura de base para revisar em casa.</p></div>
+          </details>
+          <details>
+            <summary><span class="mono">03</span>Os materiais estão inclusos? <i></i></summary>
+            <div class="acc__body"><p>Sim. Os materiais já estão inclusos no valor do curso, e a apostila também. As aulas acontecem na oficina da Martelaria, com bancadas e máquinas profissionais, então você não precisa levar ferramentas.</p></div>
+          </details>
+          <details>
+            <summary><span class="mono">04</span>Como são as turmas? <i></i></summary>
+            <div class="acc__body"><p>Todo mês tem turma noturna, com 6 aulas: 3 dias numa semana e 3 dias na semana seguinte. Também abrimos, sob demanda, o intensivo de fim de semana, com sábado e domingo num único fim de semana.</p></div>
+          </details>
+          <details>
+            <summary><span class="mono">05</span>Tenho suporte depois do curso? <i></i></summary>
+            <div class="acc__body"><p>Tem. Todos os nossos alunos recebem assessoria gratuita para os próximos projetos: a gente ajuda a calcular a quantidade de material e tira as dúvidas que aparecerem.</p></div>
+          </details>
+          </div>
+          <div class="acc__col">
+          <details>
+            <summary><span class="mono">06</span>Como funciona o curso online? <i></i></summary>
+            <div class="acc__body"><p>O Curso de Projeto (SketchUp &amp; Projeto de Móveis) é online: você estuda de onde estiver e aprende modelagem 3D, detalhamento e lista de corte. Sai pronto para mandar o projeto para produção. Custa 12x de R$ 79,90 ou R$ 799 à vista.</p></div>
+          </details>
+          <details>
+            <summary><span class="mono">07</span>Depois do curso posso continuar usando a oficina? <i></i></summary>
+            <div class="acc__body"><p>Pode. A Martelaria tem oficina compartilhada: você reserva horário e quem faz o trabalho é você. O uso de máquinas como a serra depende de liberação da equipe, e quem quiser acompanhamento pode contratar um profissional à parte. <a class="ulink" data-site="principal" data-hash="#oficina" href="https://martelaria.com.br">Conhecer a oficina →</a></p></div>
+          </details>
+          <details>
+            <summary><span class="mono">08</span>Vocês atendem empresas e profissionais? <i></i></summary>
+            <div class="acc__body"><p>Sim. Fazemos mentoria para profissionais da área, consultoria para marcenarias e treinamento in company, indo até a empresa para treinar a equipe no uso de máquinas, projetos e serviços. <a class="ulink" href="#profissionais">Ver opções →</a></p></div>
+          </details>
+          <details>
+            <summary><span class="mono">09</span>Onde fica a escola? <i></i></summary>
+            <div class="acc__body"><p>Av. São Bernardo do Campo, 285, Jardim Leocadia, Sorocaba - SP, CEP 18085-310. <a class="ulink" href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" target="_blank" rel="noopener">Abrir no mapa →</a></p></div>
+          </details>
+          <details>
+            <summary><span class="mono">10</span>Como garanto minha vaga? <i></i></summary>
+            <div class="acc__body"><p>Preencha o formulário logo abaixo ou chame no WhatsApp. As vagas das turmas presenciais são confirmadas por ordem de contato.</p></div>
+          </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSCRIÇÃO ================= -->
+    <section class="enroll section" id="inscricao">
+      <div class="container enroll__grid">
+        <div class="enroll__form">
+          <p class="kicker mono">H — Inscrição</p>
+          <h2 class="title">Bora tirar a sua <em class="serif">carteirinha?</em></h2>
+          <p class="lead">Preencha e a gente continua a conversa no WhatsApp, com datas, valores e tudo o que você precisa saber.</p>
+
+          <form id="form" novalidate>
+            <label class="field">
+              <span class="mono">Seu nome</span>
+              <input type="text" name="nome" id="fNome" placeholder="Como podemos te chamar?" autocomplete="name" required />
+            </label>
+            <fieldset class="field">
+              <legend class="mono">Interesse</legend>
+              <div class="chips" id="fCurso">
+                <label><input type="radio" name="curso" value="Curso Básico" checked /><span>Curso Básico</span></label>
+                <label><input type="radio" name="curso" value="Curso Avançado" /><span>Curso Avançado</span></label>
+                <label><input type="radio" name="curso" value="Curso de Projeto (SketchUp)" /><span>Curso de Projeto</span></label>
+                <label><input type="radio" name="curso" value="Curso de Montador de Móveis" /><span>Montador de Móveis</span></label>
+                <label><input type="radio" name="curso" value="Mentoria" /><span>Mentoria</span></label>
+                <label><input type="radio" name="curso" value="Consultoria" /><span>Consultoria</span></label>
+                <label><input type="radio" name="curso" value="Treinamento in company" /><span>In company</span></label>
+                <label><input type="radio" name="curso" value="Ainda não sei" /><span>Ainda não sei</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="mono">Experiência</legend>
+              <div class="chips chips--sm" id="fNivel">
+                <label><input type="radio" name="nivel" value="Iniciante" checked /><span>Iniciante</span></label>
+                <label><input type="radio" name="nivel" value="Intermediário" /><span>Intermediário</span></label>
+                <label><input type="radio" name="nivel" value="Profissional" /><span>Profissional</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="mono">Turma <small>(cursos presenciais)</small></legend>
+              <div class="chips chips--sm" id="fTurma">
+                <label><input type="radio" name="turma" value="Noturna (6 aulas em 2 semanas)" checked /><span>Noturna</span></label>
+                <label><input type="radio" name="turma" value="Intensivo de fim de semana" /><span>Fim de semana intensivo</span></label>
+                <label><input type="radio" name="turma" value="Tanto faz" /><span>Tanto faz</span></label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span class="mono">Algo mais? <small>(opcional)</small></span>
+              <textarea name="msg" rows="1" placeholder="Ex.: quero fazer uma estante pra minha sala"></textarea>
+            </label>
+            <p class="form__err" id="formErr" role="alert"></p>
+            <button type="submit" class="btn btn--red btn--lg btn--block" data-fill>Enviar e continuar no WhatsApp →</button>
+            <p class="form__note mono">Sem spam. Seus dados vão só para a conversa no WhatsApp.</p>
+          </form>
+        </div>
+
+        <!-- carteirinha que se preenche ao vivo -->
+        <div class="enroll__card">
+          <div class="idcard" id="idcard">
+            <div class="idcard__shine"></div>
+            <header>
+              <img src="assets/logo.svg" alt="" width="40" height="40" />
+              <div><strong>Martelaria · Escola de Marcenaria</strong><span class="mono">Carteirinha de aluno</span></div>
+            </header>
+            <div class="idcard__body">
+              <div class="idcard__photo" aria-hidden="true"><span id="idInitials">?</span></div>
+              <dl>
+                <div><dt class="mono">Aluno(a)</dt><dd id="idNome">Seu nome aqui</dd></div>
+                <div><dt class="mono">Interesse</dt><dd id="idCurso">Curso Básico</dd></div>
+                <div><dt class="mono">Nível</dt><dd id="idNivel">Iniciante</dd></div>
+              </dl>
+            </div>
+            <footer class="mono">
+              <span>Matrícula Nº <b id="idNum">0000</b></span>
+              <span class="idcard__bar" aria-hidden="true"></span>
+            </footer>
+          </div>
+          <p class="hand enroll__hand">↑ essa é a sua. só falta o nome.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final">
+      <div class="container final__inner">
+        <p class="kicker mono">Fim da folha · Vire a página</p>
+        <h2 class="final__title">
+          <span>Sua primeira peça</span>
+          <span>começa com <em class="serif">um sim.</em></span>
+        </h2>
+        <div class="final__ctas">
+          <a href="#" class="btn btn--paper btn--lg js-whatsapp" target="_blank" rel="noopener" data-fill>Chamar no WhatsApp →</a>
+          <a href="tel:+551533423172" class="final__phone"><span class="mono">ou ligue</span>(15) 3342-3172</a>
+        </div>
+      </div>
+      <div class="final__saw" aria-hidden="true">
+        <svg viewBox="0 0 200 200" id="saw"><path d="M100 8l9 16 17-8 3 18 18-2-4 18 17 6-10 15 14 12-16 9 8 17-18 2 1 18-17-5-6 17-13-12-13 12-6-17-17 5 1-18-18-2 8-17-16-9 14-12-10-15 17-6-4-18 18 2 3-18 17 8z"/><circle cx="100" cy="100" r="18"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand brand--light">
+          <img src="assets/logo.svg" alt="" width="38" height="38" />
+          <span class="brand__text"><strong>Martelaria</strong><small>Escola de Marcenaria</small></span>
+        </a>
+        <p>A escola da Martelaria · Ferramentas Compartilhadas. Aprenda a fazer com as próprias mãos.</p>
+        <p class="footer__social"><a href="https://www.instagram.com/martelaria/" target="_blank" rel="noopener">@martelaria</a> · <a href="https://www.instagram.com/martelariadesign/" target="_blank" rel="noopener">@martelariadesign</a></p>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Escola</p>
+        <a href="#cursos">Curso Básico</a>
+        <a href="#cursos">Curso Avançado</a>
+        <a href="#cursos">Curso de Projeto (SketchUp)</a>
+        <a href="#cursos">Montador de Móveis</a>
+        <a href="#profissionais">Mentoria, consultoria e in company</a>
+        <a href="#teste">Qual curso é pra mim?</a>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Onde</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" target="_blank" rel="noopener">Av. São Bernardo do Campo, 285<br />Jardim Leocadia · Sorocaba - SP</a>
+        <a href="tel:+551533423172">(15) 3342-3172</a>
+        <a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Grupo Martelaria</p>
+        <a data-site="design" href="https://martelariadesign.com.br">Martelaria Design</a>
+        <a data-site="escola" href="https://escolademarcenaria.com.br">Escola de Marcenaria</a>
+        <a data-site="principal" href="https://martelaria.com.br">Martelaria · Oficina &amp; Serviços</a>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true">MARCENARIA</div>
+    <div class="container footer__bottom mono">
+      <span>© <span id="year"></span> Martelaria · Escola de Marcenaria</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- BARRA FIXA MOBILE -->
+  <div class="dock" id="dock">
+    <a href="#teste" class="dock__a">Qual curso?</a>
+    <a href="#inscricao" class="dock__b">Garantir vaga →</a>
+  </div>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="#" class="fab js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

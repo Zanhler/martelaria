@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martelaria Design · Móveis planejados sob medida em Sorocaba</title>
+  <meta name="description" content="Martelaria Design: marcenaria sob medida em Sorocaba. Projetamos com você, produzimos na nossa própria oficina e instalamos. Simule seu orçamento prévio online." />
+  <meta name="theme-color" content="#2B1F17" />
+  <meta property="og:title" content="Martelaria Design · Móveis sob medida, do projeto à instalação" />
+  <meta property="og:description" content="Cozinhas, dormitórios, closets, salas e ambientes comerciais em MDF, do projeto 3D à instalação. Simule seu orçamento prévio." />
+  <meta property="og:image" content="assets/img/hd/cozinha-verde.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("has-intro");</script>
+</head>
+<body>
+
+  <!-- ENTRADA: o painel se desenha e as portas se abrem -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <i class="intro__door intro__door--l"></i>
+    <i class="intro__door intro__door--r"></i>
+    <div class="intro__in">
+      <svg class="intro__svg" viewBox="0 0 300 200">
+        <!-- painel -->
+        <rect class="ln" pathLength="1" x="40" y="20" width="220" height="104" rx="2" style="animation-delay:.05s" />
+        <rect class="ln tv" pathLength="1" x="96" y="38" width="108" height="62" rx="2" style="animation-delay:.3s" />
+        <!-- balcão e gavetas -->
+        <rect class="ln" pathLength="1" x="30" y="124" width="240" height="56" rx="2" style="animation-delay:.45s" />
+        <path class="ln" pathLength="1" d="M90 124v56M150 124v56M210 124v56" style="animation-delay:.65s" />
+        <path class="ln" pathLength="1" d="M30 152h240" style="animation-delay:.75s" />
+        <!-- cotas -->
+        <path class="ln ln--dim" pathLength="1" d="M30 194h240M30 189v10M270 189v10" style="animation-delay:.85s" />
+        <path class="ln ln--dim" pathLength="1" d="M284 20v160M279 20h10M279 180h10" style="animation-delay:.9s" />
+      </svg>
+      <div class="intro__name"><strong>Martelaria</strong><em>Design</em></div>
+    </div>
+  </div>
+
+
+  <!-- BARRA DO GRUPO MARTELARIA -->
+  <nav class="eco" aria-label="Grupo Martelaria">
+    <div class="eco__in">
+      <span class="eco__k">Grupo Martelaria</span>
+      <a data-site="design" href="https://martelariadesign.com.br" class="is-here" aria-current="page">Martelaria Design</a>
+      <a data-site="escola" href="https://escolademarcenaria.com.br">Escola de Marcenaria</a>
+      <a data-site="principal" href="https://martelaria.com.br">Oficina &amp; Serviços</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <a href="#inicio" class="brand" aria-label="Martelaria Design, início">
+      <img src="assets/logo.svg" alt="" width="36" height="36" />
+      <span class="brand__text"><strong>Martelaria</strong><em>Design</em></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#detalhes">Detalhes</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="header__actions">
+      <a href="#simulador" class="btn btn--dark btn--sm">Simular orçamento</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu">
+    <nav>
+      <a href="#detalhes">Detalhes</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#simulador">Simular orçamento</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="mmenu__eco">
+      <a data-site="escola" href="https://escolademarcenaria.com.br">Escola de Marcenaria →</a>
+      <a data-site="principal" href="https://martelaria.com.br">Martelaria · Oficina &amp; Serviços →</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO: projetos reais em destaque ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__img is-on" src="assets/img/hd/cozinha-verde.jpg" alt="" style="object-position:50% 58%" />
+        <img class="hero__img" src="assets/img/hd/escada-painel.jpg" alt="" style="object-position:50% 45%" />
+        <img class="hero__img" src="assets/img/hd/cozinha-ilha.jpg" alt="" style="object-position:50% 42%" />
+      </div>
+
+      <div class="container hero__in">
+        <div class="hero__copy">
+          <p class="hero__tag">Marcenaria sob medida em Sorocaba</p>
+          <h1 class="hero__title">Móveis sob medida, <em>do projeto à instalação.</em></h1>
+          <p class="hero__lead">Projetamos com você, produzimos na oficina da Martelaria e a nossa equipe instala.</p>
+          <div class="hero__ctas">
+            <a href="#simulador" class="btn btn--wood btn--lg">Simular orçamento prévio</a>
+            <a href="#" class="btn btn--line btn--lg js-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- régua do rodapé da capa: diferenciais + projeto em exibição -->
+      <div class="container hero__bar">
+        <ul class="hero__facts">
+          <li><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></svg>Projeto 3D para aprovar</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Produção na própria oficina</li>
+          <li><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>Instalação pela equipe</li>
+        </ul>
+
+        <div class="hero__slides" aria-label="Projetos em exibição">
+          <span class="hero__num"><b id="heroNum">01</b>/03</span>
+          <div class="hero__cap"><strong id="heroCap">Cozinha em U com portas provençais</strong><span id="heroAmb">Cozinha</span></div>
+          <div class="hero__dots" id="heroThumbs">
+            <button type="button" class="is-on" data-cap="Cozinha em U com portas provençais" data-amb="Cozinha" aria-label="Cozinha em U"><i></i></button>
+            <button type="button" data-cap="Painel sob a escada com nicho em pedra" data-amb="Hall e escada" aria-label="Painel sob a escada"><i></i></button>
+            <button type="button" data-cap="Cozinha industrial com serralheria" data-amb="Cozinha" aria-label="Cozinha industrial com serralheria"><i></i></button>
+          </div>
+          <div class="hero__arrows">
+            <button type="button" id="heroPrev" aria-label="Projeto anterior">←</button>
+            <button type="button" id="heroNext" aria-label="Próximo projeto">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DETALHES: anatomia de um móvel sob medida ================= -->
+    <section class="anat section" id="detalhes">
+      <div class="container">
+        <header class="head head--row">
+          <div>
+            <p class="kicker">Detalhes</p>
+            <h2 class="title">O que faz um móvel <em>sob medida de verdade</em></h2>
+          </div>
+          <p class="lead">Um dos nossos projetos, de perto. Clique nos pontos para aproximar cada detalhe.</p>
+        </header>
+
+        <div class="anat__grid">
+          <figure class="anat__photo" id="anatPhoto">
+            <div class="anat__stage" id="anatStage">
+              <img src="assets/img/hd/cozinha-verde.jpg" alt="Cozinha planejada em U com portas provençais verdes e prateleiras de madeira iluminadas" loading="lazy" />
+              <button type="button" class="pin" data-i="0" style="--x:84%;--y:26%" aria-label="Portas provençais">1</button>
+              <button type="button" class="pin" data-i="1" style="--x:22%;--y:40%" aria-label="Prateleiras iluminadas">2</button>
+              <button type="button" class="pin" data-i="2" style="--x:33%;--y:64%" aria-label="Gavetas">3</button>
+              <button type="button" class="pin" data-i="3" style="--x:95%;--y:62%" aria-label="Despensa ao lado da geladeira">4</button>
+              <button type="button" class="pin" data-i="4" style="--x:14%;--y:78%" aria-label="Balcão em U">5</button>
+            </div>
+            <figcaption>Cozinha · Portas provençais em U</figcaption>
+            <button type="button" class="anat__reset" id="anatReset">Ver inteiro</button>
+          </figure>
+
+          <ol class="anat__list" id="anatList">
+            <li data-i="0"><b>1</b><div><strong>Portas provençais usinadas em CNC</strong><p>A moldura de cada porta é usinada na CNC da própria oficina, com puxadores dourados.</p></div></li>
+            <li data-i="1"><b>2</b><div><strong>Prateleiras de madeira com LED embutido</strong><p>Substituem o armário aéreo na parede da janela e iluminam a bancada de trabalho.</p></div></li>
+            <li data-i="2"><b>3</b><div><strong>Gavetas com puxador dourado</strong><p>Divisões pensadas para talheres, panos e panelas, com corrediça telescópica.</p></div></li>
+            <li data-i="3"><b>4</b><div><strong>Despensa no espaço que sobrou</strong><p>Aproveitamos o vão ao lado da geladeira para criar uma despensa do piso ao teto.</p></div></li>
+            <li data-i="4"><b>5</b><div><strong>Balcão em U na medida do ambiente</strong><p>Medimos no local para o balcão ocupar o vão inteiro, com o cooktop e o forno embutidos.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="ambs">
+          <span class="ambs__k">Também fazemos</span>
+          <a href="#simulador" data-amb="cozinha">Cozinhas</a>
+          <a href="#simulador" data-amb="dormitorio">Dormitórios</a>
+          <a href="#simulador" data-amb="closet">Closets</a>
+          <a href="#simulador" data-amb="sala">Salas e painéis</a>
+          <a href="#simulador" data-amb="jantar">Salas de jantar</a>
+          <a href="#simulador" data-amb="office">Home office</a>
+          <a href="#simulador" data-amb="banheiro">Banheiros</a>
+          <a href="#simulador" data-amb="lavanderia">Lavanderias</a>
+          <a href="#simulador" data-amb="comercial">Comercial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="proj section" id="projetos">
+      <div class="container">
+        <header class="head head--row">
+          <div>
+            <p class="kicker">Projetos</p>
+            <h2 class="title">Feitos na nossa oficina, <em>vividos na sua casa</em></h2>
+          </div>
+          <a href="https://www.instagram.com/martelariadesign/" class="link" target="_blank" rel="noopener">Mais no @martelariadesign</a>
+        </header>
+
+        <div class="gal" id="gal">
+          <figure class="g" data-cap="Cozinha · Portas provençais em U"><img src="assets/img/hd/cozinha-verde.jpg" alt="Cozinha planejada em U com portas provençais verdes" loading="lazy" style="object-position:50% 60%" /><figcaption><b>Cozinha em U</b><span>Cozinha</span></figcaption></figure>
+          <figure class="g" data-cap="Motorhome · Interior completo de micro-ônibus"><img src="assets/img/hd/motorhome.jpg" alt="Interior de motorhome com cozinha, sofá, mesa e camas em marcenaria sob medida" loading="lazy" style="object-position:50% 62%" /><figcaption><b>Interior de motorhome</b><span>Veículos</span></figcaption></figure>
+          <figure class="g" data-cap="Hall · Painel sob a escada com nicho em pedra"><img src="assets/img/hd/escada-painel.jpg" alt="Painel amadeirado sob a escada com porta oculta e nicho em pedra iluminado" loading="lazy" style="object-position:40% 55%" /><figcaption><b>Painel sob a escada</b><span>Hall</span></figcaption></figure>
+          <figure class="g" data-cap="Quarto infantil · Penteadeira e escrivaninha"><img src="assets/img/hd/penteadeira-infantil.jpg" alt="Penteadeira infantil com espelho iluminado, escrivaninha e armários com palhinha" loading="lazy" style="object-position:50% 55%" /><figcaption><b>Penteadeira infantil</b><span>Quarto</span></figcaption></figure>
+          <figure class="g" data-cap="Cozinha · Estilo industrial com serralheria"><img src="assets/img/hd/cozinha-ilha.jpg" alt="Cozinha estilo industrial com serralheria, ilha em pedra e mesa de madeira" loading="lazy" style="object-position:50% 40%" /><figcaption><b>Cozinha industrial com serralheria</b><span>Cozinha</span></figcaption></figure>
+          <figure class="g" data-cap="Comercial · Carrinho quiosque para shopping"><img src="assets/img/hd/quiosque-carrinho.jpg" alt="Carrinho quiosque branco com expositor iluminado em shopping" loading="lazy" style="object-position:50% 62%" /><figcaption><b>Carrinho quiosque</b><span>Comercial</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESSO ================= -->
+    <section class="proc section" id="processo">
+      <div class="container proc__grid">
+        <header class="head head--row">
+          <div>
+            <p class="kicker">Como trabalhamos</p>
+            <h2 class="title">Do primeiro traço <em>à instalação</em></h2>
+          </div>
+          <p class="lead">Você fala com quem projeta e com quem produz. Veja o caminho de um projeto nosso, do traço ao ambiente pronto.</p>
+        </header>
+
+        <div class="proc__right">
+          <ol class="story" id="procList">
+            <li>
+              <div class="story__vis story__vis--draw"><svg class="elev elev--light elev--wall" id="storyWall" viewBox="0 0 560 330" aria-hidden="true"></svg></div>
+              <span class="story__n">01</span>
+              <h3>Conversa e medição</h3>
+              <p>Entendemos como você usa o espaço e medimos tudo no local.</p>
+            </li>
+            <li>
+              <div class="story__vis story__vis--draw"><svg class="elev elev--light" id="storyDraw" viewBox="0 0 560 330" aria-hidden="true"></svg></div>
+              <span class="story__n">02</span>
+              <h3>Projeto 3D</h3>
+              <p>Você aprova medidas, acabamentos e ferragens antes de produzir.</p>
+            </li>
+            <li>
+              <div class="story__vis"><img src="assets/img/producao-serra.jpg" alt="Corte de chapa na serra da oficina Martelaria" loading="lazy" /></div>
+              <span class="story__n">03</span>
+              <h3>Produção própria</h3>
+              <p>Corte, usinagem CNC e acabamento na oficina da Martelaria.</p>
+            </li>
+            <li>
+              <div class="story__vis"><img src="assets/img/hd/escada-painel.jpg" alt="Painel sob a escada instalado" loading="lazy" style="object-position:50% 50%" /></div>
+              <span class="story__n">04</span>
+              <h3>Entrega e instalação</h3>
+              <p>Nossa equipe instala e entrega o ambiente pronto para usar.</p>
+            </li>
+          </ol>
+          <a href="#simulador" class="btn btn--wood proc__btn">Começar pelo orçamento prévio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIMULADOR ================= -->
+    <section class="sim section" id="simulador">
+      <div class="container">
+        <header class="head head--row">
+          <div>
+            <p class="kicker">Simulador</p>
+            <h2 class="title">Simule seu <em>orçamento prévio</em></h2>
+          </div>
+          <p class="lead">Leva uns 2 minutos. Quanto mais detalhes, mais certeira a primeira proposta. Tudo segue organizado para o nosso WhatsApp.</p>
+        </header>
+
+        <div class="sim__grid">
+          <!-- formulário em etapas -->
+          <div class="sim__panel">
+            <ol class="stepper mono" id="stepper">
+              <li class="is-on"><b>1</b>Ambiente</li>
+              <li><b>2</b>Medidas</li>
+              <li><b>3</b>Acabamento</li>
+              <li><b>4</b>Seus dados</li>
+            </ol>
+
+            <form id="sim" novalidate>
+              <!-- 1 -->
+              <fieldset class="st is-active" data-step="0">
+                <legend class="st__q">Qual ambiente vamos planejar?</legend>
+                <div class="opts opts--amb" id="optAmb">
+                  <label><input type="radio" name="tipo" value="cozinha" checked /><span><svg viewBox="0 0 40 40"><rect x="5" y="20" width="30" height="14" rx="1"/><rect x="5" y="6" width="30" height="8" rx="1"/><path d="M15 20v14M25 20v14M20 6v8"/></svg>Cozinha</span></label>
+                  <label><input type="radio" name="tipo" value="dormitorio" /><span><svg viewBox="0 0 40 40"><rect x="7" y="4" width="26" height="32" rx="1"/><path d="M20 4v32M17 18v4M23 18v4"/></svg>Dormitório</span></label>
+                  <label><input type="radio" name="tipo" value="closet" /><span><svg viewBox="0 0 40 40"><rect x="5" y="4" width="30" height="32" rx="1"/><path d="M15 4v32M25 4v32M5 14h10M25 12h10M25 20h10M7 9h6"/></svg>Closet</span></label>
+                  <label><input type="radio" name="tipo" value="sala" /><span><svg viewBox="0 0 40 40"><rect x="10" y="7" width="20" height="12" rx="1"/><rect x="4" y="25" width="32" height="9" rx="1"/><path d="M15 25v9M25 25v9"/></svg>Sala / painel</span></label>
+                  <label><input type="radio" name="tipo" value="jantar" /><span><svg viewBox="0 0 40 40"><path d="M5 16h30M9 16l-3 18M31 16l3 18M8 26h24"/></svg>Jantar</span></label>
+                  <label><input type="radio" name="tipo" value="office" /><span><svg viewBox="0 0 40 40"><path d="M4 20h32M7 20v14M33 20v14"/><rect x="24" y="20" width="9" height="10"/><path d="M8 7h24M8 13h24"/></svg>Home office</span></label>
+                  <label><input type="radio" name="tipo" value="banheiro" /><span><svg viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="13" rx="2"/><rect x="6" y="21" width="28" height="13" rx="1"/><path d="M20 21v13"/></svg>Banheiro</span></label>
+                  <label><input type="radio" name="tipo" value="lavanderia" /><span><svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="9" rx="1"/><rect x="5" y="20" width="14" height="14" rx="1"/><circle cx="12" cy="27" r="4"/><rect x="21" y="20" width="14" height="14" rx="1"/></svg>Lavanderia</span></label>
+                  <label><input type="radio" name="tipo" value="comercial" /><span><svg viewBox="0 0 40 40"><path d="M4 14l4-8h24l4 8M4 14h32v20H4zM14 34V22h12v12"/></svg>Comercial</span></label>
+                  <label><input type="radio" name="tipo" value="outro" /><span><svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="2"/><path d="M5 17h30M5 27h30M20 5v30"/></svg>Outro</span></label>
+                </div>
+              </fieldset>
+
+              <!-- 2 -->
+              <fieldset class="st" data-step="1">
+                <legend class="st__q">Qual o tamanho da parede principal?</legend>
+                <div class="range">
+                  <label for="fW" class="range__k mono">Largura</label>
+                  <input type="range" id="fW" name="largura" min="0.6" max="8" step="0.05" value="3.2" />
+                  <output id="oW" class="range__out">3,20 m</output>
+                </div>
+                <div class="range">
+                  <label for="fH" class="range__k mono">Altura</label>
+                  <input type="range" id="fH" name="altura" min="2.2" max="3.4" step="0.05" value="2.6" />
+                  <output id="oH" class="range__out">2,60 m</output>
+                </div>
+                <div class="field" id="formatoField">
+                  <span class="field__k mono">Formato</span>
+                  <div class="chips">
+                    <label><input type="radio" name="formato" value="Reto" checked /><span>Reto</span></label>
+                    <label><input type="radio" name="formato" value="Em L" /><span>Em L</span></label>
+                    <label><input type="radio" name="formato" value="Em U" /><span>Em U</span></label>
+                    <label><input type="radio" name="formato" value="Com ilha" /><span>Com ilha</span></label>
+                  </div>
+                </div>
+                <label class="check"><input type="checkbox" name="semMedida" id="fSem" /><span>Ainda não tenho as medidas (a gente mede no local)</span></label>
+              </fieldset>
+
+              <!-- 3 -->
+              <fieldset class="st" data-step="2">
+                <legend class="st__q">Como você imagina o acabamento?</legend>
+                <div class="sw" id="optAcab">
+                  <label><input type="radio" name="acab" value="Branco" data-a="#F3F1EC" data-b="#D9D5CC" checked /><span><i style="--a:#F3F1EC;--b:#D9D5CC"></i>Branco</span></label>
+                  <label><input type="radio" name="acab" value="Amadeirado claro" data-a="#D8B48A" data-b="#C49A6C" /><span><i style="--a:#D8B48A;--b:#C49A6C"></i>Amadeirado claro</span></label>
+                  <label><input type="radio" name="acab" value="Amadeirado escuro" data-a="#8A5A36" data-b="#6E4428" /><span><i style="--a:#8A5A36;--b:#6E4428"></i>Amadeirado escuro</span></label>
+                  <label><input type="radio" name="acab" value="Grafite" data-a="#4A4D50" data-b="#36393C" /><span><i style="--a:#4A4D50;--b:#36393C"></i>Grafite</span></label>
+                  <label><input type="radio" name="acab" value="Verde" data-a="#6F8570" data-b="#5A6E5B" /><span><i style="--a:#6F8570;--b:#5A6E5B"></i>Verde</span></label>
+                  <label><input type="radio" name="acab" value="Branco + madeira" data-a="#F3F1EC" data-b="#C49A6C" /><span><i style="--a:#F3F1EC;--b:#C49A6C"></i>Branco + madeira</span></label>
+                  <label><input type="radio" name="acab" value="Quero sugestão" data-a="#E9DCC6" data-b="#D9822B" /><span><i style="--a:#E9DCC6;--b:#D9822B"></i>Quero sugestão</span></label>
+                </div>
+                <div class="field">
+                  <span class="field__k mono">Padrão</span>
+                  <div class="chips">
+                    <label><input type="radio" name="padrao" value="Essencial" /><span>Essencial</span></label>
+                    <label><input type="radio" name="padrao" value="Intermediário" checked /><span>Intermediário</span></label>
+                    <label><input type="radio" name="padrao" value="Alto padrão" /><span>Alto padrão</span></label>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__k mono">Itens desejados <small>(pode marcar vários)</small></span>
+                  <div class="chips chips--sm" id="optItens">
+                    <label><input type="checkbox" name="itens" value="Gavetas com corrediça telescópica" /><span>Gavetas</span></label>
+                    <label><input type="checkbox" name="itens" value="Portas de correr" /><span>Portas de correr</span></label>
+                    <label><input type="checkbox" name="itens" value="Nichos abertos" /><span>Nichos abertos</span></label>
+                    <label><input type="checkbox" name="itens" value="Iluminação LED" /><span>Iluminação LED</span></label>
+                    <label><input type="checkbox" name="itens" value="Puxador cava/perfil" /><span>Puxador cava</span></label>
+                    <label><input type="checkbox" name="itens" value="Espelho" /><span>Espelho</span></label>
+                    <label><input type="checkbox" name="itens" value="Eletros embutidos" /><span>Eletros embutidos</span></label>
+                    <label><input type="checkbox" name="itens" value="Fechamento até o teto" /><span>Até o teto</span></label>
+                  </div>
+                </div>
+                <label class="field">
+                  <span class="field__k mono">Algum detalhe? <small>(opcional)</small></span>
+                  <input type="text" name="obs" maxlength="140" placeholder="Ex.: cooktop de 5 bocas, torre quente, espaço para adega" />
+                </label>
+                <button type="button" class="addamb" id="addAmb">+ Adicionar outro ambiente ao orçamento</button>
+              </fieldset>
+
+              <!-- 4 -->
+              <fieldset class="st" data-step="3">
+                <legend class="st__q">Para quem é o projeto?</legend>
+                <div class="field--2">
+                  <label class="field">
+                    <span class="field__k mono">Seu nome</span>
+                    <input type="text" name="nome" id="fNome" autocomplete="name" maxlength="50" placeholder="Como podemos te chamar?" />
+                  </label>
+                  <label class="field">
+                    <span class="field__k mono">Bairro / cidade</span>
+                    <input type="text" name="local" maxlength="60" placeholder="Ex.: Campolim, Sorocaba" />
+                  </label>
+                </div>
+                <div class="field--2">
+                  <div class="field">
+                    <span class="field__k mono">Imóvel</span>
+                    <div class="chips chips--sm">
+                      <label><input type="radio" name="imovel" value="Casa" /><span>Casa</span></label>
+                      <label><input type="radio" name="imovel" value="Apartamento" /><span>Apartamento</span></label>
+                      <label><input type="radio" name="imovel" value="Comercial" /><span>Comercial</span></label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="field__k mono">Situação</span>
+                    <div class="chips chips--sm">
+                      <label><input type="radio" name="situacao" value="Imóvel novo" /><span>Novo</span></label>
+                      <label><input type="radio" name="situacao" value="Reforma" /><span>Reforma</span></label>
+                      <label><input type="radio" name="situacao" value="Na planta" /><span>Na planta</span></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="field--2">
+                  <div class="field">
+                    <span class="field__k mono">Para quando?</span>
+                    <div class="chips chips--sm">
+                      <label><input type="radio" name="prazo" value="O quanto antes" /><span>Logo</span></label>
+                      <label><input type="radio" name="prazo" value="1 a 3 meses" /><span>1–3 meses</span></label>
+                      <label><input type="radio" name="prazo" value="Mais de 3 meses" /><span>+3 meses</span></label>
+                      <label><input type="radio" name="prazo" value="Só pesquisando" /><span>Pesquisando</span></label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="field__k mono">Projeto / planta</span>
+                    <div class="chips chips--sm">
+                      <label><input type="radio" name="planta" value="Tenho planta ou projeto" /><span>Tenho</span></label>
+                      <label><input type="radio" name="planta" value="Arquiteto vai enviar" /><span>Do arquiteto</span></label>
+                      <label><input type="radio" name="planta" value="Não tenho" /><span>Não tenho</span></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__k mono">Investimento previsto <small>(ajuda a propor o melhor caminho)</small></span>
+                  <div class="chips chips--sm">
+                    <label><input type="radio" name="invest" value="Até R$ 10 mil" /><span>Até 10 mil</span></label>
+                    <label><input type="radio" name="invest" value="R$ 10 a 25 mil" /><span>10 a 25 mil</span></label>
+                    <label><input type="radio" name="invest" value="R$ 25 a 50 mil" /><span>25 a 50 mil</span></label>
+                    <label><input type="radio" name="invest" value="Acima de R$ 50 mil" /><span>+50 mil</span></label>
+                    <label><input type="radio" name="invest" value="Prefiro conversar" /><span>Prefiro conversar</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p class="sim__err" id="simErr" role="alert"></p>
+              <div class="sim__nav">
+                <button type="button" class="btn btn--line" id="simBack" hidden>← Voltar</button>
+                <button type="button" class="btn btn--dark" id="simNext">Continuar →</button>
+                <button type="submit" class="btn btn--wood" id="simSend" hidden>Enviar orçamento prévio pelo WhatsApp</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- prévia ao vivo -->
+          <aside class="sim__prev" aria-live="polite">
+            <div class="prev">
+              <header class="prev__top">
+                <div><b>Orçamento prévio</b><span class="mono">Nº <span id="pNum">0000</span> · <span id="pDate">—</span></span></div>
+                <span class="prev__tag mono" id="pTipo">Cozinha</span>
+              </header>
+              <svg class="elev" id="elev" viewBox="0 0 560 330" role="img" aria-label="Desenho da parede com os móveis simulados"></svg>
+              <dl class="prev__stats">
+                <div><dt class="mono">Largura</dt><dd id="pW">3,20 m</dd></div>
+                <div><dt class="mono">Altura</dt><dd id="pH">2,60 m</dd></div>
+                <div><dt class="mono">Fachada</dt><dd id="pA">—</dd></div>
+                <div><dt class="mono">Módulos</dt><dd id="pM">—</dd></div>
+              </dl>
+              <p class="prev__price" id="pPrice" hidden></p>
+              <div class="prev__list" id="pList" hidden>
+                <span class="mono">Neste orçamento</span>
+                <ul id="pItems"></ul>
+              </div>
+              <p class="prev__note">Desenho ilustrativo. O valor final sai depois da medição e do projeto 3D.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GRUPO ================= -->
+    <section class="group section" id="grupo">
+      <div class="container">
+        <header class="head head--row">
+          <div>
+            <p class="kicker">Grupo Martelaria</p>
+            <h2 class="title">Prefere colocar <em>a mão na massa?</em></h2>
+          </div>
+          <p class="lead">A Martelaria Design faz parte de um grupo com oficina, serviços e escola, em Sorocaba.</p>
+        </header>
+        <div class="group__grid">
+          <a class="gpanel" data-site="principal" data-hash="#servicos" href="https://martelaria.com.br">
+            <img src="assets/img/grupo-oficina-painel.jpg" alt="Painel de ferramentas da oficina Martelaria, com bancada e organizadores" loading="lazy" />
+            <div class="gpanel__txt">
+              <span class="gpanel__k">Martelaria · Oficina &amp; Serviços</span>
+              <strong>Você monta, a gente produz</strong>
+              <p>Projeto e peças prontas para montar, oficina compartilhada, MDF e corte sob medida.</p>
+              <b>Conhecer a Martelaria <i>→</i></b>
+            </div>
+          </a>
+          <a class="gpanel" data-site="escola" href="https://escolademarcenaria.com.br">
+            <img src="assets/img/grupo-escola-aluno.jpg" alt="Aluno da Escola de Marcenaria com o gaveteiro que montou" loading="lazy" style="object-position:50% 30%" />
+            <div class="gpanel__txt">
+              <span class="gpanel__k">Martelaria · Escola de Marcenaria</span>
+              <strong>Aprenda a fazer os seus móveis</strong>
+              <p>Cursos do básico ao avançado, projeto e montador de móveis, sem precisar de experiência.</p>
+              <b>Ver cursos <i>→</i></b>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DÚVIDAS ================= -->
+    <section class="faq section" id="duvidas">
+      <div class="container faq__grid">
+        <div class="faq__side">
+          <p class="kicker">Dúvidas</p>
+          <h2 class="title">Antes de <em>planejar</em></h2>
+          <p class="lead">Não achou a sua pergunta? Chame no WhatsApp.</p>
+          <a href="#" class="btn btn--dark js-whatsapp" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+        </div>
+        <div class="acc" id="acc">
+          <details><summary>O orçamento prévio já é o valor final?<i></i></summary><div class="acc__b"><p>Não. Ele serve para entendermos o seu projeto e já começarmos a conversa com informação. O valor final sai depois da medição no local e do projeto 3D aprovado.</p></div></details>
+          <details><summary>Vocês fazem a instalação?<i></i></summary><div class="acc__b"><p>Sim. Na Martelaria Design a nossa equipe entrega e instala. Se preferir instalar por conta própria ou com seu montador, a <a class="ulink" data-site="principal" data-hash="#servicos" href="https://martelaria.com.br">Martelaria</a> entrega o móvel pronto para montar.</p></div></details>
+          <details><summary>Como funciona o projeto?<i></i></summary><div class="acc__b"><p>Conversamos sobre como você usa o espaço, medimos no local e apresentamos o projeto 3D. A produção só começa depois que você aprova medidas, acabamentos e ferragens.</p></div></details>
+          <details><summary>Onde os móveis são produzidos?<i></i></summary><div class="acc__b"><p>Na oficina da Martelaria, em Sorocaba, com plano de corte e usinagem CNC próprios.</p></div></details>
+          <details><summary>Executam projetos de arquitetos e designers?<i></i></summary><div class="acc__b"><p>Sim. Executamos projetos de arquitetos e designers. Envie o projeto pelo WhatsApp ou marque “Do arquiteto” no simulador.</p></div></details>
+          <details><summary>Atendem a minha cidade?<i></i></summary><div class="acc__b"><p>Estamos em Sorocaba. Para outras cidades, consulte pelo WhatsApp.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final">
+      <div class="container final__in">
+        <h2 class="final__title">O móvel certo começa<br/>com a <em>medida certa.</em></h2>
+        <div class="final__ctas">
+          <a href="#simulador" class="btn btn--wood btn--lg">Simular orçamento prévio →</a>
+          <a href="#" class="btn btn--light btn--lg js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand brand--light"><img src="assets/logo.svg" alt="" width="36" height="36" /><span class="brand__text"><strong>Martelaria</strong><em>Design</em></span></a>
+        <p>Marcenaria sob medida em Sorocaba. Do traço à instalação.</p>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Contato</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" target="_blank" rel="noopener">Av. São Bernardo do Campo, 285<br/>Jardim Leocadia · Sorocaba - SP</a>
+        <a href="tel:+551533423172">(15) 3342-3172</a>
+        <a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/martelariadesign/" target="_blank" rel="noopener">@martelariadesign</a>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Grupo Martelaria</p>
+        <a data-site="design" href="https://martelariadesign.com.br">Martelaria Design</a>
+        <a data-site="escola" href="https://escolademarcenaria.com.br">Escola de Marcenaria</a>
+        <a data-site="principal" href="https://martelaria.com.br">Martelaria · Oficina &amp; Serviços</a>
+      </div>
+    </div>
+    <div class="container footer__bottom mono">
+      <span>© <span id="year"></span> Martelaria Design</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <a href="#" class="fab js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
+  </a>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__x" id="lbClose" aria-label="Fechar">✕</button>
+    <figure><img id="lbImg" src="" alt="" /><figcaption id="lbCap" class="mono"></figcaption></figure>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

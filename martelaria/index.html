@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martelaria · Ferramentas Compartilhadas | Sorocaba</title>
+  <meta name="description" content="Martelaria em Sorocaba: locação de oficina compartilhada, venda de MDF e peças cortadas, plano de corte e router CNC, e projetos produzidos sob medida, prontos para montar. Para clientes, hobbistas, arquitetos, designers e marceneiros." />
+  <meta name="theme-color" content="#17120E" />
+  <meta property="og:title" content="Martelaria · Do projeto à execução" />
+  <meta property="og:description" content="Oficina compartilhada, materiais e peças cortadas, corte e router CNC e projeto + produção pronto para montar, em Sorocaba - SP." />
+  <meta property="og:image" content="assets/img/painel-ferramentas.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body class="is-loading">
+
+  <!-- PRELOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__stage">
+      <svg class="loader__hammer" viewBox="0 0 64 64">
+        <rect x="29" y="22" width="6" height="34" rx="2.5" fill="currentColor"/>
+        <path d="M15 12h28c2 0 3.5 1.5 3.5 3.5V22c0 1.7-1.3 3-3 3H20l-5-4.5z" fill="currentColor"/>
+      </svg>
+      <div class="loader__nail"></div>
+      <div class="loader__board"></div>
+    </div>
+    <div class="loader__word"><span>M</span><span>A</span><span>R</span><span>T</span><span>E</span><span>L</span><span>A</span><span>R</span><span>I</span><span>A</span></div>
+    <div class="loader__count mono"><span id="loaderCount">0</span>%</div>
+  </div>
+
+  <!-- RÉGUA DE PROGRESSO -->
+  <div class="tape" aria-hidden="true"><div class="tape__fill" id="tapeFill"></div></div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+  <!-- BARRA DO GRUPO: os 3 sites da Martelaria -->
+  <nav class="eco" id="eco" aria-label="Sites do grupo Martelaria">
+    <span class="eco__label mono">Grupo Martelaria</span>
+    <div class="eco__links">
+      <a href="https://martelariadesign.com.br" data-site="design"><b>Martelaria Design</b><span>Planejados</span></a>
+      <a href="https://escolademarcenaria.com.br" data-site="escola"><b>Escola de Marcenaria</b><span>Cursos</span></a>
+      <a href="#inicio" class="is-current" aria-current="page"><b>Martelaria</b><span>Oficina &amp; serviços</span></a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <a href="#inicio" class="brand" aria-label="Martelaria — início">
+      <img src="assets/logo.svg" alt="" width="40" height="40" />
+      <span class="brand__text">
+        <strong>Martelaria</strong>
+        <small>Ferramentas Compartilhadas</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#perfil">Seu caso</a>
+      <a href="#oficina">Oficina</a>
+      <a href="#producao">Projeto + produção</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <div class="header__actions">
+      <span class="status" id="statusPill"><i></i><span id="statusText">Horário</span></span>
+      <a href="#" class="btn btn--sm btn--accent js-whatsapp magnetic" target="_blank" rel="noopener">Fale conosco</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div class="mmenu" id="mmenu">
+    <nav>
+      <a href="#servicos"><span class="mono">01</span>Serviços</a>
+      <a href="#perfil"><span class="mono">02</span>Seu caso</a>
+      <a href="#oficina"><span class="mono">03</span>Oficina</a>
+      <a href="#producao"><span class="mono">04</span>Projeto + produção</a>
+      <a href="#faq"><span class="mono">05</span>Dúvidas</a>
+      <a href="#visite"><span class="mono">06</span>Visite</a>
+    </nav>
+    <div class="mmenu__sites">
+      <a href="https://martelariadesign.com.br" data-site="design">Martelaria Design ↗</a>
+      <a href="https://escolademarcenaria.com.br" data-site="escola">Escola de Marcenaria ↗</a>
+    </div>
+    <div class="mmenu__foot">
+      <a href="https://www.instagram.com/martelaria/" target="_blank" rel="noopener">@martelaria</a>
+      <span>Sorocaba · SP</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero on-dark" id="inicio">
+      <div class="hero__bg">
+        <img src="assets/img/painel-ferramentas-nitida.jpg" alt="Painel de ferramentas da oficina Martelaria, com bancada e organizadores" class="hero__img" />
+        <canvas id="sawdust" class="hero__dust"></canvas>
+      </div>
+      <div class="hero__content container">
+        <p class="eyebrow mono reveal-up"><span class="dot"></span> Mais que uma oficina · Sorocaba - SP</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Do projeto</span></span>
+          <span class="line"><span>à execução.</span></span>
+          <span class="line line--accent"><span><em>Em um só lugar.</em></span></span>
+        </h1>
+        <p class="hero__lead reveal-up">Alugue a oficina e faça você mesmo, compre material e peças cortadas, use nosso corte e router CNC ou receba seu projeto produzido e pronto para montar. A Martelaria serve para todo mundo: a gente encaixa você na proposta certa.</p>
+        <div class="hero__ctas reveal-up">
+          <a href="#servicos" class="btn btn--accent magnetic" data-cursor="Ver">Ver os serviços <span class="arrow">→</span></a>
+          <a href="#perfil" class="btn btn--ghost magnetic">Qual é o meu caso?</a>
+        </div>
+      </div>
+
+      <div class="hero__rating reveal-up">
+        <div class="stars" aria-label="4,8 de 5 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>
+          <strong>4,8</strong>
+        </div>
+        <span>91 avaliações no Google</span>
+      </div>
+
+      <a href="#manifesto" class="hero__scroll mono" aria-label="Rolar para baixo">
+        <span>Role</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Locação da oficina</span><b>✦</b>
+        <span>Materiais e peças cortadas</span><b>✦</b>
+        <span>Plano de corte</span><b>✦</b>
+        <span>Router CNC</span><b>✦</b>
+        <span>Projeto + produção</span><b>✦</b>
+        <span>Escola de Marcenaria</span><b>✦</b>
+        <span>Martelaria Design</span><b>✦</b>
+        <span>Locação da oficina</span><b>✦</b>
+        <span>Materiais e peças cortadas</span><b>✦</b>
+        <span>Plano de corte</span><b>✦</b>
+        <span>Router CNC</span><b>✦</b>
+        <span>Projeto + produção</span><b>✦</b>
+        <span>Escola de Marcenaria</span><b>✦</b>
+        <span>Martelaria Design</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto section" id="manifesto">
+      <div class="container">
+        <p class="label mono">( Manifesto )</p>
+        <p class="manifesto__text split-words">
+          Nem todo mundo tem espaço, máquinas e chapas de MDF em casa. Mas todo mundo tem uma ideia. A Martelaria reúne oficina, material, corte e projeto para que a <em>estrutura</em> nunca seja o motivo de uma ideia ficar no papel, seja você entusiasta de fim de semana ou marceneiro de profissão.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <strong><span class="count" data-to="4.8" data-dec="1">0</span><small>/5</small></strong>
+            <span>Nota no Google</span>
+          </div>
+          <div class="stat">
+            <strong><span class="count" data-to="91">0</span></strong>
+            <span>Avaliações de clientes</span>
+          </div>
+          <div class="stat">
+            <strong><span class="count" data-to="13.7" data-dec="1">0</span><small>mil</small></strong>
+            <span>Makers no Instagram</span>
+          </div>
+          <div class="stat">
+            <strong><span class="count" data-to="3">0</span></strong>
+            <span>Frentes: oficina, escola e design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services section sheet on-dark" id="servicos">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label mono">( 01 — Serviços )</p>
+            <h2 class="title split-lines">Faça você mesmo ou receba <em>pronto.</em></h2>
+          </div>
+          <p class="lead">Quatro serviços aqui na oficina, mais a nossa escola e a nossa marcenaria. Escolha uma etapa ou junte tudo.</p>
+        </div>
+
+        <div class="sheet-wrap">
+          <div class="sheet-meta mono">
+            <span>Chapa MDF 18 mm</span>
+            <span class="sheet-meta__dim"><i></i>2750 mm<i></i></span>
+            <span>Aproveitamento 100%</span>
+          </div>
+          <div class="ruler ruler--x" aria-hidden="true"></div>
+          <div class="sheet-body">
+          <div class="ruler ruler--y" aria-hidden="true"></div>
+          <div class="cutsheet" id="cutsheet">
+            <i class="cutsheet__saw" aria-hidden="true"></i>
+            <a href="#oficina" class="pc pc--1">
+              <span class="pc__tag mono">P01 · Faça você mesmo</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="6"/><circle cx="11" cy="19" r="4.5"/><circle cx="37" cy="19" r="4.5"/><path d="M13 39v-4a11 11 0 0 1 22 0v4z"/><path d="M3 37v-2a8 8 0 0 1 10.5-7.6M45 37v-2a8 8 0 0 0-10.5-7.6"/></svg>
+              <h3>Locação da oficina</h3>
+              <p>Você aluga o espaço e coloca a mão na massa, com estrutura profissional, orientação e regras claras de segurança.</p>
+              <span class="pc__go">Como funciona <b>→</b></span>
+            </a>
+            <a href="#producao" class="pc pc--2">
+              <span class="pc__tag mono">P02 · Receba pronto</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="30" height="32" rx="1.5"/><path d="M20 8v32M15 22v4M25 22v4"/><path d="M40 6v36M40 10h4M40 16h3M40 22h4M40 28h3M40 34h4M40 40h3"/></svg>
+              <h3>Projeto + produção</h3>
+              <p>Criamos o projeto com você, cortamos, damos acabamento e entregamos pronto para montar.</p>
+              <span class="pc__go">Ver como funciona <b>→</b></span>
+            </a>
+            <a href="#" class="pc pc--3 js-whatsapp" target="_blank" rel="noopener">
+              <span class="pc__tag mono">P03 · Material</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6L4 15l20 9 20-9z"/><path d="M4 24l20 9 20-9"/><path d="M4 33l20 9 20-9"/></svg>
+              <h3>Materiais e peças cortadas</h3>
+              <p>MDF e chapas inteiras ou já cortadas na medida.</p>
+              <span class="pc__go">Consultar <b>→</b></span>
+            </a>
+            <a href="#" class="pc pc--4 js-whatsapp" target="_blank" rel="noopener">
+              <span class="pc__tag mono">P04 · Máquina</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40h40M8 40v-6h32v6"/><path d="M6 14h36"/><rect x="19" y="8" width="10" height="12" rx="1"/><path d="M24 20v6M21 26h6M24 26v4"/><path d="M8 14v20M40 14v20"/></svg>
+              <h3>Corte &amp; router CNC</h3>
+              <p>Plano de corte otimizado, furação, rebaixos e recortes com precisão.</p>
+              <span class="pc__go">Orçar <b>→</b></span>
+            </a>
+            <a href="https://escolademarcenaria.com.br" data-site="escola" class="pc pc--5 pc--ext">
+              <span class="pc__tag mono">Escola ↗</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8L2 18l22 10 22-10z"/><path d="M11 22v10c0 3 6 7 13 7s13-4 13-7V22"/><path d="M42 20v12"/><circle cx="42" cy="34" r="2"/></svg>
+              <h3>Escola de Marcenaria</h3>
+              <p>Cursos, mentoria e treinamento para empresas.</p>
+              <span class="pc__go">Ir para a Escola <b>↗</b></span>
+            </a>
+            <a href="https://martelariadesign.com.br" data-site="design" class="pc pc--6 pc--ext">
+              <span class="pc__tag mono">Martelaria Design ↗</span>
+              <svg class="pc__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22L24 6l20 16"/><path d="M9 18v24h30V18"/><rect x="15" y="27" width="18" height="15"/><path d="M24 27v15M20 34h1M27 34h1"/></svg>
+              <h3>Martelaria Design</h3>
+              <p>Móveis planejados com instalação completa e orçamento prévio online.</p>
+              <span class="pc__go">Ir para o Design <b>↗</b></span>
+            </a>
+          </div>
+          </div>
+          <div class="sheet-foot">
+            <ol class="sheet-flow mono">
+              <li>Projeto</li><li>Material</li><li>Plano de corte</li><li>Router CNC</li><li>Acabamento</li><li>Montagem</li>
+            </ol>
+            <a href="#perfil" class="audience">
+              <span class="mono">Para</span>
+              <span class="audience__txt">todo mundo. Veja o seu caso <b>↓</b></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUAL É O SEU CASO? -->
+    <section class="profile section sheet bg-paper" id="perfil">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label mono">( 02 — Qual é o seu caso? )</p>
+            <h2 class="title split-lines">A Martelaria serve para <em>todo mundo.</em></h2>
+          </div>
+          <p class="lead">Cliente final, entusiasta, arquiteto, designer ou marceneiro: cada um tem uma necessidade diferente. Escolha o seu perfil e veja por onde começar.</p>
+        </div>
+
+        <div class="pf" id="pf">
+          <div class="pf__tabs" role="tablist" aria-label="Escolha o seu perfil">
+            <button class="pf__tab is-active" role="tab" aria-selected="true" aria-controls="pf-cliente" id="tab-cliente" data-perfil="cliente final">
+              <span class="mono">A</span><strong>Cliente final</strong><small>Quero um móvel</small>
+            </button>
+            <button class="pf__tab" role="tab" aria-selected="false" aria-controls="pf-hobby" id="tab-hobby" data-perfil="hobbista / entusiasta">
+              <span class="mono">B</span><strong>Hobbista ou entusiasta</strong><small>Quero fazer com as mãos</small>
+            </button>
+            <button class="pf__tab" role="tab" aria-selected="false" aria-controls="pf-arq" id="tab-arq" data-perfil="arquiteto(a) / designer">
+              <span class="mono">C</span><strong>Arquiteto ou designer</strong><small>Quero executar um projeto</small>
+            </button>
+            <button class="pf__tab" role="tab" aria-selected="false" aria-controls="pf-marc" id="tab-marc" data-perfil="marceneiro(a)">
+              <span class="mono">D</span><strong>Marceneiro</strong><small>Preciso de máquina e corte</small>
+            </button>
+          </div>
+
+          <div class="pf__stage">
+            <article class="pf__panel is-active" role="tabpanel" id="pf-cliente" aria-labelledby="tab-cliente">
+              <p class="pf__q">Quer o móvel e prefere não fazer sozinho?</p>
+              <p class="pf__a">A gente desenvolve o projeto com você e entrega produzido. Você escolhe quem monta, ou contrata a marcenaria completa com instalação.</p>
+              <ul class="pf__list">
+                <li><a href="#producao"><b>Projeto + produção</b><span>Pronto para montar</span></a></li>
+                <li><a href="https://martelariadesign.com.br" data-site="design"><b>Martelaria Design ↗</b><span>Planejados com instalação</span></a></li>
+                <li><a href="#" class="js-whatsapp" target="_blank" rel="noopener"><b>Peças cortadas</b><span>Se você já tem as medidas</span></a></li>
+              </ul>
+            </article>
+            <article class="pf__panel" role="tabpanel" id="pf-hobby" aria-labelledby="tab-hobby" hidden>
+              <p class="pf__q">Quer fazer com as próprias mãos?</p>
+              <p class="pf__a">Alugue a oficina, compre o material aqui mesmo e coloque a mão na massa no seu ritmo. Quer aprender do jeito certo? A escola é o atalho.</p>
+              <ul class="pf__list">
+                <li><a href="#oficina"><b>Locação da oficina</b><span>Faça você mesmo</span></a></li>
+                <li><a href="#" class="js-whatsapp" target="_blank" rel="noopener"><b>Materiais e peças cortadas</b><span>Compre e já corte aqui</span></a></li>
+                <li><a href="https://escolademarcenaria.com.br" data-site="escola"><b>Escola de Marcenaria ↗</b><span>Cursos para iniciantes</span></a></li>
+              </ul>
+            </article>
+            <article class="pf__panel" role="tabpanel" id="pf-arq" aria-labelledby="tab-arq" hidden>
+              <p class="pf__q">Precisa tirar o projeto do seu cliente do papel?</p>
+              <p class="pf__a">Produzimos a partir do seu projeto ou desenvolvemos junto com você: corte, usinagem no router e acabamento, com entrega pronta para montar.</p>
+              <ul class="pf__list">
+                <li><a href="#producao"><b>Projeto + produção</b><span>Execução do seu projeto</span></a></li>
+                <li><a href="#" class="js-whatsapp" target="_blank" rel="noopener"><b>Corte &amp; router CNC</b><span>Peças especiais e em série</span></a></li>
+                <li><a href="#" class="js-whatsapp" target="_blank" rel="noopener"><b>Materiais</b><span>MDF e chapas</span></a></li>
+              </ul>
+            </article>
+            <article class="pf__panel" role="tabpanel" id="pf-marc" aria-labelledby="tab-marc" hidden>
+              <p class="pf__q">Precisa de máquina maior, corte ou mais capacidade?</p>
+              <p class="pf__a">Terceirize o corte e a usinagem, compre o material aqui ou alugue o espaço quando a sua oficina não der conta. Para a sua equipe, a escola faz mentoria e treinamento.</p>
+              <ul class="pf__list">
+                <li><a href="#" class="js-whatsapp" target="_blank" rel="noopener"><b>Corte &amp; router CNC</b><span>Plano de corte e usinagem</span></a></li>
+                <li><a href="#oficina"><b>Locação da oficina</b><span>Estrutura e máquinas</span></a></li>
+                <li><a href="https://escolademarcenaria.com.br" data-site="escola"><b>Mentoria e treinamento ↗</b><span>Pela Escola de Marcenaria</span></a></li>
+              </ul>
+            </article>
+            <div class="pf__foot">
+              <p>Não se encaixou? Conte o que você precisa e a gente monta a proposta.</p>
+              <a href="#" class="btn btn--accent magnetic" id="pfCta" target="_blank" rel="noopener">Falar como <span id="pfCtaLabel">cliente final</span> <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFICINA / LOCAÇÃO DO ESPAÇO -->
+    <section class="workshop section sheet bg-cream" id="oficina">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label mono">( 03 — Locação da oficina )</p>
+            <h2 class="title split-lines">Sua bancada, nossas ferramentas. <em>Suas mãos.</em></h2>
+          </div>
+          <p class="lead">Na oficina compartilhada quem faz é você. Você aluga o espaço e a estrutura, e a gente entra com segurança e orientação.</p>
+        </div>
+
+        <div class="ws" id="ws">
+          <div class="ws__left">
+          <ol class="ws__steps">
+              <li class="ws__step is-active">
+                <button type="button">
+                  <span class="ws__n mono">01</span>
+                  <span class="ws__txt">
+                    <strong>Agende sua visita</strong>
+                    <span class="ws__desc"><span>Conheça o espaço, as máquinas e tire dúvidas sobre o seu projeto com a equipe.</span></span>
+                  </span>
+                </button>
+                <i class="ws__bar"><b></b></i>
+              </li>
+              <li class="ws__step">
+                <button type="button">
+                  <span class="ws__n mono">02</span>
+                  <span class="ws__txt">
+                    <strong>Receba a orientação de segurança</strong>
+                    <span class="ws__desc"><span>Antes de ligar qualquer máquina você aprende o uso correto. Nem toda máquina é de uso livre.</span></span>
+                  </span>
+                </button>
+                <i class="ws__bar"><b></b></i>
+              </li>
+              <li class="ws__step">
+                <button type="button">
+                  <span class="ws__n mono">03</span>
+                  <span class="ws__txt">
+                    <strong>Reserve seu horário</strong>
+                    <span class="ws__desc"><span>Escolha o melhor horário e use a bancada e as ferramentas compartilhadas no seu ritmo.</span></span>
+                  </span>
+                </button>
+                <i class="ws__bar"><b></b></i>
+              </li>
+              <li class="ws__step">
+                <button type="button">
+                  <span class="ws__n mono">04</span>
+                  <span class="ws__txt">
+                    <strong>Construa. Leve pra casa.</strong>
+                    <span class="ws__desc"><span>O orgulho de dizer “fui eu que fiz” não tem preço, e a peça é sua.</span></span>
+                  </span>
+                </button>
+                <i class="ws__bar"><b></b></i>
+              </li>
+          </ol>
+          <ul class="ws__perks">
+            <li>Ferramentas profissionais</li>
+            <li>Orientação de quem é do ramo</li>
+            <li>Ambiente seguro</li>
+            <li>Material à venda no local</li>
+          </ul>
+          </div>
+
+          <div class="ws__stage">
+              <img class="ws__img is-active" src="assets/img/oficina/turma-bancadas.jpg" alt="Pessoas montando móveis nas bancadas da oficina" style="object-position:50% 32%" loading="lazy" />
+              <img class="ws__img" src="assets/img/oficina/orientacao-serra.jpg" alt="Profissional orientando o uso da serra, com óculos de proteção" style="object-position:50% 32%" loading="lazy" />
+              <img class="ws__img" src="assets/img/oficina/bancada-montagem.jpg" alt="Pessoa preparando peças de MDF na bancada" style="object-position:50% 32%" loading="lazy" />
+              <img class="ws__img" src="assets/img/oficina/aluno-gaveteiro-2.jpg" alt="Pessoa mostrando o gaveteiro em MDF que construiu" style="object-position:50% 32%" loading="lazy" />
+            <div class="ws__count">
+              <span class="mono">Etapa</span>
+              <strong id="wsNum">01</strong>
+              <span class="mono">/ 04</span>
+            </div>
+            <div class="badge-spin" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+                <text><textPath href="#circ">OFICINA COMPARTILHADA · FAÇA VOCÊ MESMO · </textPath></text>
+              </svg>
+              <img src="assets/logo.svg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <!-- REGRAS DA OFICINA -->
+        <div class="rules" id="regras">
+          <div class="rules__head">
+            <p class="label mono">( Como funciona a oficina )</p>
+            <h3 class="rules__title">Regras claras, para todo mundo trabalhar com segurança.</h3>
+          </div>
+          <ol class="rules__list">
+            <li class="rule">
+              <span class="rule__n mono">Regra 01</span>
+              <strong>Quem faz é você.</strong>
+              <p>A ideia da oficina é a própria pessoa colocar a mão na massa. A gente orienta, mas não faz por você.</p>
+            </li>
+            <li class="rule rule--alert">
+              <span class="rule__n mono">Regra 02</span>
+              <strong>A serra não é de uso livre.</strong>
+              <p>Não é qualquer pessoa que pode usar as máquinas, principalmente a serra. A Martelaria não autoriza o uso livre da serra.</p>
+            </li>
+            <li class="rule">
+              <span class="rule__n mono">Regra 03</span>
+              <strong>Precisa de ajuda? Tem profissional.</strong>
+              <p>Um profissional pode acompanhar você como assessor. Ele é contratado e pago à parte, e orienta sem fazer o trabalho no seu lugar.</p>
+            </li>
+            <li class="rule rule--alt">
+              <span class="rule__n mono">Prefere receber pronto?</span>
+              <strong>Então a oficina não é o seu caso.</strong>
+              <p><a href="#producao" class="link">Veja Projeto + produção</a> ou a <a href="https://martelariadesign.com.br" data-site="design" class="link">Martelaria Design ↗</a></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETO + PRODUÇÃO -->
+    <section class="prod section sheet on-dark" id="producao">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label mono">( 04 — Projeto + produção )</p>
+            <h2 class="title split-lines">A gente projeta e produz. Você recebe <em>pronto para montar.</em></h2>
+          </div>
+          <p class="lead">Para quem quer o móvel sob medida sem colocar a mão na serra: desenvolvemos o projeto junto com você, cortamos, fazemos todo o acabamento e entregamos as peças prontas.</p>
+        </div>
+
+        <ol class="prod__line" id="prodLine">
+          <li class="prod__step">
+            <span class="prod__n mono">01</span>
+            <strong>Projeto junto com você</strong>
+            <p>Medidas, ambiente, uso e acabamento. O projeto nasce da conversa.</p>
+          </li>
+          <li class="prod__step">
+            <span class="prod__n mono">02</span>
+            <strong>Corte e usinagem</strong>
+            <p>Plano de corte otimizado e router CNC para furos e rebaixos.</p>
+          </li>
+          <li class="prod__step">
+            <span class="prod__n mono">03</span>
+            <strong>Acabamento completo</strong>
+            <p>Fita de borda, ajustes e conferência peça por peça.</p>
+          </li>
+          <li class="prod__step">
+            <span class="prod__n mono">04</span>
+            <strong>Entrega pronta</strong>
+            <p>Você recebe tudo pronto para a montagem.</p>
+          </li>
+        </ol>
+
+        <div class="install">
+          <div class="install__head">
+            <p class="label mono">( E a instalação? )</p>
+            <h3 class="install__title">Você escolhe <em>quem monta</em>.</h3>
+          </div>
+          <div class="install__opts">
+            <div class="opt">
+              <span class="opt__n mono">Opção 1</span>
+              <svg class="opt__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="7"/><path d="M10 42v-6a14 14 0 0 1 28 0v6"/></svg>
+              <strong>Você mesmo instala</strong>
+              <p>As peças chegam prontas e identificadas para a montagem.</p>
+            </div>
+            <div class="opt">
+              <span class="opt__n mono">Opção 2</span>
+              <svg class="opt__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6l12 12-6 6-12-12z"/><path d="M24 12L8 28l12 12 16-16"/><path d="M4 44l8-8"/></svg>
+              <strong>Você contrata um montador</strong>
+              <p>Leve as peças prontas para o montador da sua confiança.</p>
+            </div>
+            <div class="opt opt--accent">
+              <span class="opt__n mono">Opção 3</span>
+              <svg class="opt__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="14" r="6"/><circle cx="32" cy="14" r="6"/><path d="M4 40v-4a12 12 0 0 1 20-9 12 12 0 0 1 20 9v4"/></svg>
+              <strong>Nossa equipe instala</strong>
+              <p>Contrate a instalação com a equipe da Martelaria.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod__cta">
+          <a href="#" class="btn btn--accent magnetic js-whatsapp-prod" target="_blank" rel="noopener">Quero orçar projeto + produção <span class="arrow">→</span></a>
+          <p>Quer o serviço completo de marcenaria, do projeto à instalação, com orçamento prévio online? <a href="https://martelariadesign.com.br" data-site="design" data-hash="#simulador" class="link">Conheça a Martelaria Design ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTROS SITES DO GRUPO -->
+    <section class="group section sheet bg-paper" id="grupo">
+      <div class="container">
+        <div class="section-head">
+          <p class="label mono">( 05 — Grupo Martelaria )</p>
+          <h2 class="title split-lines">Quer aprender ou quer o planejado completo?</h2>
+        </div>
+        <div class="group__grid">
+          <a href="https://escolademarcenaria.com.br" data-site="escola" class="gcard" data-cursor="Abrir">
+            <div class="gcard__img"><img src="assets/img/cursos/turma-bancadas.jpg" alt="Turma da Escola de Marcenaria montando móveis nas bancadas" loading="lazy" /></div>
+            <div class="gcard__body">
+              <span class="tag">Escola de Marcenaria</span>
+              <h3>Aprenda marcenaria com quem faz.</h3>
+              <p>Cursos básico, avançado, de projeto e de montador de móveis, mentoria e consultoria para profissionais e treinamento dentro de empresas.</p>
+              <span class="gcard__go">Ir para a Escola <b>↗</b></span>
+            </div>
+          </a>
+          <a href="https://martelariadesign.com.br" data-site="design" class="gcard gcard--dark" data-cursor="Abrir">
+            <div class="gcard__img gcard__img--mosaic">
+              <img src="assets/img/projetos/cozinha-verde.jpg" alt="Cozinha planejada em U com portas provençais" loading="lazy" />
+              <img src="assets/img/projetos/penteadeira-infantil.jpg" alt="Penteadeira infantil planejada" loading="lazy" />
+              <img src="assets/img/projetos/escada-painel.jpg" alt="Painel amadeirado sob a escada" loading="lazy" />
+            </div>
+            <div class="gcard__body">
+              <span class="tag tag--accent">Martelaria Design</span>
+              <h3>Planejados do projeto à instalação.</h3>
+              <p>A nossa marcenaria: você contrata, a gente projeta, produz e instala. Com simulador de orçamento prévio online.</p>
+              <span class="gcard__go">Ir para o Design <b>↗</b></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section sheet bg-cream" id="faq">
+      <div class="container faq__grid">
+        <div>
+          <p class="label mono">( Dúvidas frequentes )</p>
+          <h2 class="title split-lines">Antes de pegar no martelo.</h2>
+          <p class="lead">Não encontrou sua resposta? Chame a gente, respondemos rapidinho.</p>
+          <a href="#" class="btn btn--accent js-whatsapp magnetic" target="_blank" rel="noopener">Enviar mensagem</a>
+        </div>
+        <div class="accordion" id="accordion">
+          <details class="acc">
+            <summary>Posso usar qualquer máquina da oficina? <i></i></summary>
+            <div class="acc__body"><p>Não. Não é qualquer pessoa que pode usar as máquinas. Antes de tudo você recebe orientação de uso e segurança, e algumas máquinas, principalmente a serra, não são liberadas para uso livre.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Qualquer um pode usar a serra? <i></i></summary>
+            <div class="acc__body"><p>Não. A Martelaria não autoriza o uso livre da serra. Se você precisar, temos um profissional que pode te ajudar, contratado à parte.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Vocês fazem o trabalho por mim na oficina? <i></i></summary>
+            <div class="acc__body"><p>Não. A ideia da oficina é você mesmo colocar a mão na massa. O profissional orienta e assessora, mas não faz o trabalho no seu lugar. Se você prefere receber pronto, veja o Projeto + produção ou a Martelaria Design.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Preciso pagar o profissional à parte? <i></i></summary>
+            <div class="acc__body"><p>Sim. O profissional que acompanha você como assessor é contratado e pago à parte da locação do espaço. Fale com a gente para combinar.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Preciso ter experiência para alugar a oficina? <i></i></summary>
+            <div class="acc__body"><p>Não precisa ser profissional. Você recebe a orientação de segurança e, se quiser aprender de verdade, a Escola de Marcenaria tem cursos do básico ao avançado.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Vocês vendem MDF e peças cortadas? <i></i></summary>
+            <div class="acc__body"><p>Sim. Você compra chapas e materiais aqui e leva inteiros ou já cortados na medida. Consulte cores e disponibilidade pelo WhatsApp.</p></div>
+          </details>
+          <details class="acc">
+            <summary>O que é o Projeto + produção? <i></i></summary>
+            <div class="acc__body"><p>Desenvolvemos o projeto junto com você, cortamos, fazemos todo o acabamento e entregamos pronto para montar. Você instala, contrata um montador ou contrata a nossa equipe.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Qual a diferença para a Martelaria Design? <i></i></summary>
+            <div class="acc__body"><p>No Projeto + produção você recebe as peças prontas e escolhe quem monta. A Martelaria Design é a nossa marcenaria completa: você contrata e a gente cuida de tudo, do projeto à instalação.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Atendem marceneiros e arquitetos? <i></i></summary>
+            <div class="acc__body"><p>Sim. Marceneiros, arquitetos e designers usam a Martelaria para terceirizar corte e usinagem, comprar material, usar o espaço ou produzir projetos de clientes.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITE -->
+    <section class="visit section sheet bg-paper" id="visite">
+      <div class="container visit__grid">
+        <div class="visit__info">
+          <p class="label mono">( 06 — Visite a oficina )</p>
+          <h2 class="title split-lines">Entre e conheça a Martelaria.</h2>
+          <p class="lead">Venha tomar um café e descobrir como podemos realizar o seu projeto.</p>
+
+          <ul class="info">
+            <li>
+              <span class="mono">Endereço</span>
+              <p>Av. São Bernardo do Campo, 285<br />Jardim Leocadia, Sorocaba - SP<br />CEP 18085-310</p>
+            </li>
+            <li>
+              <span class="mono">Telefone</span>
+              <p><a href="tel:+551533423172">(15) 3342-3172</a> · <a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a></p>
+            </li>
+            <li>
+              <span class="mono">Horário</span>
+              <p><span class="status status--inline" id="statusPill2"><i></i><span id="statusText2">—</span></span></p>
+            </li>
+            <li>
+              <span class="mono">Redes</span>
+              <p><a href="https://www.instagram.com/martelaria/" target="_blank" rel="noopener">@martelaria</a> · <a href="https://www.instagram.com/martelariadesign/" target="_blank" rel="noopener">@martelariadesign</a></p>
+            </li>
+          </ul>
+
+          <div class="visit__ctas">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" class="btn btn--accent magnetic" target="_blank" rel="noopener">Como chegar</a>
+            <a href="#" class="btn btn--dark js-whatsapp magnetic" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="visit__map">
+          <iframe
+            title="Mapa — Martelaria Ferramentas Compartilhadas"
+            src="https://www.google.com/maps?q=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285,+Sorocaba+-+SP&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final sheet on-dark">
+      <div class="container final__grid">
+        <div class="final__text">
+          <p class="label mono">( Bora começar? )</p>
+          <h2 class="final__title">Tem uma ideia?<br />A gente tem a <em>bancada</em>.</h2>
+          <p class="final__lead">Conte o que você quer fazer: usar a oficina, comprar material, cortar uma chapa, usinar no router ou receber o seu projeto produzido. A gente mostra o caminho.</p>
+          <div class="final__ctas">
+            <a href="#" class="btn btn--accent js-whatsapp magnetic" target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span class="arrow">→</span></a>
+            <a href="#visite" class="btn btn--ghost magnetic">Agendar uma visita</a>
+          </div>
+          <a href="tel:+551533423172" class="final__phone"><span class="mono">ou ligue</span>(15) 3342-3172</a>
+        </div>
+        <figure class="final__photo">
+          <img src="assets/img/oficina/aluno-gaveteiro.jpg" alt="Cliente da Martelaria com o gaveteiro de MDF que construiu" loading="lazy" />
+          <figcaption class="brush">Aqui, sua criatividade<br />tem lugar para crescer!</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand">
+          <img src="assets/logo.svg" alt="" width="40" height="40" />
+          <span class="brand__text"><strong>Martelaria</strong><small>Ferramentas Compartilhadas</small></span>
+        </a>
+        <p>Mais que uma oficina, um ecossistema de soluções em marcenaria. Do projeto à execução, em Sorocaba.</p>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Serviços</p>
+        <a href="#oficina">Locação da oficina</a>
+        <a href="#producao">Projeto + produção</a>
+        <a href="#servicos">Materiais e peças cortadas</a>
+        <a href="#servicos">Corte &amp; router CNC</a>
+        <a href="#regras">Regras da oficina</a>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Grupo Martelaria</p>
+        <a href="https://martelariadesign.com.br" data-site="design">Martelaria Design ↗</a>
+        <a href="https://escolademarcenaria.com.br" data-site="escola">Escola de Marcenaria ↗</a>
+        <a href="#inicio">Martelaria · Oficina &amp; serviços</a>
+      </div>
+      <div class="footer__col">
+        <p class="mono">Contato</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Martelaria+Ferramentas+Compartilhadas,+Av.+S%C3%A3o+Bernardo+do+Campo,+285+-+Jardim+Leocadia,+Sorocaba+-+SP" target="_blank" rel="noopener">Av. São Bernardo do Campo, 285<br />Jardim Leocadia · Sorocaba - SP</a>
+        <a href="tel:+551533423172">(15) 3342-3172</a>
+        <a href="#" class="js-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/martelaria/" target="_blank" rel="noopener">@martelaria</a>
+        <a href="https://www.instagram.com/martelariadesign/" target="_blank" rel="noopener">@martelariadesign</a>
+      </div>
+    </div>
+    <div class="container footer__bottom mono">
+      <span>© <span id="year"></span> Martelaria — Ferramentas Compartilhadas</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="#" class="fab js-whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9 1-3.5-.2-.4C3 15.8 2.4 14 2.4 12 2.4 6.7 6.7 2.4 12 2.4S21.6 6.7 21.6 12 17.3 21.8 12 21.8zM12 .5C5.7.5.5 5.7.5 12c0 2 .5 4 1.5 5.7L.4 23.5l6-1.6c1.7.9 3.6 1.4 5.6 1.4 6.3 0 11.5-5.2 11.5-11.5S18.3.5 12 .5z"/></svg>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js?v=13"></script>
+</body>
+</html>
