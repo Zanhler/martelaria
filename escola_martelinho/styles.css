@@ -179,8 +179,12 @@ input, textarea { font: inherit; color: inherit; }
   padding-block: 7px;
 }
 .header.is-hidden { transform: translateY(-110%); }
+/* logo oficial */
+.lg-sym { flex: none; width: 40px; height: 40px; display: block; }
+.lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
+.brand__text { gap: 4px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brand img { transition: transform .6s var(--ease); }
+.brand .lg-sym { transition: transform .6s var(--ease); }
 .brand:hover img { transform: rotate(-20deg); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand__text strong { font-weight: 800; font-size: 1.02rem; letter-spacing: -.03em; font-variation-settings: "wdth" 112; }
@@ -869,7 +873,7 @@ input, textarea { font: inherit; color: inherit; }
   .eco, .burger, .mmenu, .fab, .dock { display: none !important; }
   .header { padding: 9px 16px; }
   .header.is-scrolled { padding-block: 7px; }
-  .brand img { width: 34px; height: 34px; }
+  .brand .lg-sym { width: 34px; height: 34px; }
   .brand__text strong { font-size: .98rem; }
   .grp-btn {
     display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
@@ -1121,7 +1125,7 @@ input, textarea { font: inherit; color: inherit; }
   .idcard { width: min(320px, 100%); aspect-ratio: auto; gap: 12px; border-radius: 16px; padding: 14px 16px; }
   .idcard__photo { width: 22%; font-size: 1.6rem; }
   .idcard header strong { font-size: .86rem; }
-  .idcard header img { width: 30px; height: 30px; }
+  .idcard header .lg-sym { width: 30px; height: 30px; }
   .idcard__body { gap: 12px; }
   .idcard dd { font-size: .9rem; }
   #idNome { font-size: 1.5rem; }

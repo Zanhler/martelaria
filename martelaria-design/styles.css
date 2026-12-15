@@ -83,6 +83,11 @@ section[id] { scroll-margin-top: 62px; }
 /* ============ HEADER ============ */
 .header { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--hdr-h); padding: 0 var(--gutter); background: transparent; transition: background .4s, box-shadow .4s; }
 .header.is-scrolled { background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+/* logo oficial */
+.lg-sym { flex: none; width: 40px; height: 40px; display: block; }
+.lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
+.brand__text .lg-word { align-self: center; }
+.intro__name .lg-word { height: 22px; align-self: center; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .brand__text { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
 .brand__text strong { font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; }
@@ -496,7 +501,7 @@ input[type="range"]:disabled { opacity: .35; }
 
   /* ---------- cabeçalho: só a marca, sobre a foto ---------- */
   .header { height: var(--hdr-h); padding: 0 var(--gutter); }
-  .header .brand img { width: 32px; height: 32px; }
+  .header .brand .lg-sym { width: 32px; height: 32px; }
   .header:not(.is-scrolled) .brand { color: var(--cream); }
   .header:not(.is-scrolled) .brand__text em { color: #E2BE92; }
 

@@ -135,17 +135,6 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
 @keyframes hammer { 0%, 100% { transform: rotate(-20deg); } 55% { transform: rotate(-84deg); } 62% { transform: rotate(-80deg); } }
 @keyframes nail { 0% { height: 26px; } 33% { height: 17px; } 66% { height: 8px; } }
 .loader__word { display: flex; gap: .04em; font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.02em; overflow: hidden; }
-.loader__word span { display: inline-block; transform: translateY(110%); animation: rise .8s var(--ease) forwards; }
-.loader__word span:nth-child(1) { animation-delay: 0ms; }
-.loader__word span:nth-child(2) { animation-delay: 60ms; }
-.loader__word span:nth-child(3) { animation-delay: 120ms; }
-.loader__word span:nth-child(4) { animation-delay: 180ms; }
-.loader__word span:nth-child(5) { animation-delay: 240ms; }
-.loader__word span:nth-child(6) { animation-delay: 300ms; }
-.loader__word span:nth-child(7) { animation-delay: 360ms; }
-.loader__word span:nth-child(8) { animation-delay: 420ms; }
-.loader__word span:nth-child(9) { animation-delay: 480ms; }
-.loader__word span:nth-child(10) { animation-delay: 540ms; }
 @keyframes rise { to { transform: translateY(0); } }
 .loader__count { color: var(--muted); }
 
@@ -185,8 +174,13 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
 }
 .header.is-scrolled { color: var(--ink); background: rgba(244,235,218,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-dark); }
 .header.is-hidden { transform: translateY(-120%); }
+/* logo oficial */
+.lg-sym { flex: none; width: 40px; height: 40px; display: block; }
+.lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
+.brand__text { gap: 4px; }
+.loader__word .lg-word { color: var(--cream); width: clamp(170px, 20vw, 250px); height: auto; transform: translateY(110%); animation: rise .8s var(--ease) forwards; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand img { border-radius: 10px; transition: transform .6s var(--ease); }
+.brand .lg-sym { transition: transform .6s var(--ease); }
 .brand:hover img { transform: rotate(-12deg) scale(1.05); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand__text strong { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: -.02em; }
@@ -319,10 +313,10 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
 .ws__count strong { font-family: var(--f-display); font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -.04em; }
 .ws__count .mono { opacity: .8; }
 .badge-spin { position: absolute; right: 18px; top: 18px; width: 96px; height: 96px; display: grid; place-items: center; z-index: 2; }
-.badge-spin svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+.badge-spin svg:not(.lg-sym) { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
 .badge-spin text { font-family: var(--f-mono); font-size: 13.5px; letter-spacing: 3px; fill: var(--cream); font-weight: 600; }
 .badge-spin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
-.badge-spin img { width: 34px; position: relative; border-radius: 10px; }
+.badge-spin .lg-sym { width: 38px; height: 38px; position: relative; color: var(--cream); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .ws__perks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -726,7 +720,7 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
   .sheet-flow li:not(:last-child)::after { width: 14px; margin: 0 8px; }
   .badge-spin { width: 90px; height: 90px; right: 14px; top: 14px; }
   .badge-spin text { font-size: 15px; }
-  .badge-spin img { width: 32px; }
+  .badge-spin .lg-sym { width: 34px; height: 34px; }
   .ws__stage { min-height: 280px; }
   .info li { grid-template-columns: 1fr; gap: 4px; }
   .hero__scroll { display: none; }
@@ -773,7 +767,7 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
   /* ---------- HEADER ---------- */
   .header { top: 0 !important; padding: 12px var(--gutter); }
   .header.is-scrolled { padding-top: 10px; padding-bottom: 10px; }
-  .brand img { width: 34px; height: 34px; }
+  .brand .lg-sym { width: 34px; height: 34px; }
   .brand__text strong { font-size: 1rem; }
   .header__actions { gap: 8px; }
   .m-group {
