@@ -86,9 +86,9 @@ section[id] { scroll-margin-top: 62px; }
 /* logo oficial */
 .lg-sym { flex: none; width: 40px; height: 40px; display: block; }
 .lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
-.lg-logo { display: block; flex: none; height: 52px; width: auto; aspect-ratio: 636.5 / 212; }
-footer .lg-logo { height: 64px; }
-@media (max-width: 760px) { .header .lg-logo { height: 46px; } }
+.lg-logo { display: block; flex: none; height: 56px; width: auto; aspect-ratio: 636.5 / 212; }
+footer .lg-logo { height: 72px; }
+@media (max-width: 760px) { .header .lg-logo { height: 50px; } }
 .intro__name .lg-logo { height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .brand--light { color: var(--cream); }
