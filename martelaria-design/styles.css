@@ -86,14 +86,12 @@ section[id] { scroll-margin-top: 62px; }
 /* logo oficial */
 .lg-sym { flex: none; width: 40px; height: 40px; display: block; }
 .lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
-.brand__text .lg-word { align-self: center; }
-.intro__name .lg-word { height: 22px; align-self: center; }
+.lg-logo { display: block; flex: none; height: 52px; width: auto; aspect-ratio: 636.5 / 212; }
+footer .lg-logo { height: 64px; }
+@media (max-width: 760px) { .header .lg-logo { height: 46px; } }
+.intro__name .lg-logo { height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
-.brand__text { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
-.brand__text strong { font-weight: 800; font-size: 1.02rem; letter-spacing: -.02em; }
-.brand__text em { font-family: var(--f-serif); font-style: italic; font-size: 1.12rem; color: var(--oak-2); }
 .brand--light { color: var(--cream); }
-.brand--light .brand__text em { color: var(--oak); }
 .nav { display: flex; gap: 26px; font-weight: 600; font-size: .86rem; }
 .nav a { position: relative; padding: 4px 0; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--oak); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
@@ -361,8 +359,6 @@ input[type="range"]:disabled { opacity: .35; }
 .intro__svg .tv { fill: rgba(245,239,230,.06); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .intro__name { display: flex; align-items: baseline; gap: 8px; color: var(--cream); opacity: 0; translate: 0 8px; animation: rise .7s var(--ease) 1.15s forwards; }
-.intro__name strong { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
-.intro__name em { font-family: var(--f-serif); font-style: italic; font-size: 1.4rem; color: var(--oak); }
 @keyframes rise { to { opacity: 1; translate: 0 0; } }
 .intro.is-open { pointer-events: none; }
 .intro.is-open .intro__in { opacity: 0; }
@@ -501,9 +497,7 @@ input[type="range"]:disabled { opacity: .35; }
 
   /* ---------- cabeçalho: só a marca, sobre a foto ---------- */
   .header { height: var(--hdr-h); padding: 0 var(--gutter); }
-  .header .brand .lg-sym { width: 32px; height: 32px; }
   .header:not(.is-scrolled) .brand { color: var(--cream); }
-  .header:not(.is-scrolled) .brand__text em { color: #E2BE92; }
 
   /* ---------- capa em tela cheia ---------- */
   .hero { min-height: calc(100svh - var(--tab-h) - env(safe-area-inset-bottom)); justify-content: flex-end; padding: 0 0 16px; color: var(--cream); }

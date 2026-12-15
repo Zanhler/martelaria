@@ -177,14 +177,12 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
 /* logo oficial */
 .lg-sym { flex: none; width: 40px; height: 40px; display: block; }
 .lg-word { display: block; flex: none; align-self: flex-start; height: 17px; width: auto; aspect-ratio: 2454 / 454; }
-.brand__text { gap: 4px; }
 .loader__word .lg-word { color: var(--cream); width: clamp(170px, 20vw, 250px); height: auto; transform: translateY(110%); animation: rise .8s var(--ease) forwards; }
+.lg-logo { display: block; flex: none; height: 52px; width: auto; aspect-ratio: 636.5 / 212; }
+footer .lg-logo { height: 64px; }
+@media (max-width: 760px) { .header .lg-logo { height: 46px; } }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand .lg-sym { transition: transform .6s var(--ease); }
 .brand:hover img { transform: rotate(-12deg) scale(1.05); }
-.brand__text { display: flex; flex-direction: column; line-height: 1.05; }
-.brand__text strong { font-family: var(--f-display); font-weight: 800; font-size: 1.08rem; letter-spacing: -.02em; }
-.brand__text small { font-size: .68rem; opacity: .65; letter-spacing: .04em; }
 .nav { display: flex; gap: 6px; padding: 6px; border-radius: 100px; background: rgba(244,235,218,.08); border: 1px solid rgba(244,235,218,.16); }
 .is-scrolled .nav { background: rgba(23,18,14,.04); border-color: var(--line-dark); }
 .nav a { padding: 7px 14px; border-radius: 100px; font-size: .84rem; font-weight: 500; transition: background .3s, color .3s; }
@@ -706,7 +704,6 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
 }
 @media (max-width: 600px) {
   .header .status { display: none; }
-  .brand__text small { display: none; }
   .sheet-wrap { padding: 26px 0 0; }
   .sheet-meta { left: 0; }
   .sheet-meta__dim { display: none; }
@@ -767,8 +764,6 @@ em { font-style: italic; font-family: var(--f-display); font-weight: 400; color:
   /* ---------- HEADER ---------- */
   .header { top: 0 !important; padding: 12px var(--gutter); }
   .header.is-scrolled { padding-top: 10px; padding-bottom: 10px; }
-  .brand .lg-sym { width: 34px; height: 34px; }
-  .brand__text strong { font-size: 1rem; }
   .header__actions { gap: 8px; }
   .m-group {
     display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px 0 11px; border-radius: 100px;
