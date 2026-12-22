@@ -1,8 +1,19 @@
 {
   "redirects": [
-    { "source": "/portal", "destination": "/portal/", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/portal/:path*", "destination": "https://portal.martelaria.com.br/:path*" }
+    {
+      "source": "/portal",
+      "destination": "https://portal.martelaria.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/portal/",
+      "destination": "https://portal.martelaria.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/portal/:path+",
+      "destination": "https://portal.martelaria.com.br/:path+",
+      "permanent": false
+    }
   ]
 }
